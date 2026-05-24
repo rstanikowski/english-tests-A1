@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>English Class A1 — Practice Tests</title>
+<style>
+/* ============================================================
+   THEME — playful, colourful, kid-friendly
+   ============================================================ */
+:root {
+  --pink: #ec1c5f;
+  --pink-soft: #ffe4ee;
+  --green: #9bc834;
+  --green-soft: #eaf6cc;
+  --yellow: #ffd400;
+  --blue: #2bb6e8;
+  --purple: #a05cc4;
+  --orange: #ff8a3d;
+  --red: #e23d3d;
+  --ink: #2b2b2b;
+  --paper: #fffaf3;
+  --paper-2: #fff;
+  --border: #2b2b2b;
+  --shadow: 4px 4px 0 #2b2b2b;
+  --shadow-sm: 2px 2px 0 #2b2b2b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', system-ui, sans-serif;
+  background: var(--paper);
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255, 212, 0, .15) 0, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(43, 182, 232, .12) 0, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(236, 28, 95, .07) 0, transparent 40%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   STICKY TOP BAR (visible only during test)
+   ============================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--pink);
+  color: white;
+  border-bottom: 3px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.15);
+}
+.topbar.hidden { display: none; }
+
+.topbar .home-btn {
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform .1s;
+}
+.topbar .home-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--border); }
+.topbar .home-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+.topbar .stopwatch {
+  background: white;
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-size: 20px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-sm);
+  letter-spacing: 1px;
+}
+
+.topbar .progress {
+  font-size: 16px;
+  font-weight: bold;
+  background: var(--green);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   PAGE CONTAINER
+   ============================================================ */
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 30px 20px 80px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn .3s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   HOME / SELECTION SCREEN
+   ============================================================ */
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.hero h1 {
+  font-size: 44px;
+  margin: 0 0 8px;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 var(--yellow), 6px 6px 0 var(--border);
+  letter-spacing: 1px;
+}
+.hero .subtitle {
+  font-size: 18px;
+  color: var(--ink);
+  background: var(--green);
+  display: inline-block;
+  padding: 6px 18px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 10px;
+}
+
+.card {
+  background: var(--paper-2);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  color: var(--purple);
+}
+
+/* Tabs (Test type) */
+.tab-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.tab {
+  flex: 1 1 calc(50% - 5px);
+  min-width: 140px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all .15s;
+  text-align: center;
+}
+.tab:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--border); }
+.tab.active {
+  background: var(--yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+/* Unit chips */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.chip {
+  padding: 10px 16px;
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all .15s;
+}
+.chip:hover { transform: translate(-1px, -1px); }
+.chip.active {
+  background: var(--blue);
+  color: white;
+  transform: translate(-1px, -1px);
+}
+.chip[disabled] {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.hint {
+  font-size: 14px;
+  color: #666;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Start button */
+.start-btn-wrap {
+  text-align: center;
+  margin-top: 20px;
+}
+.start-btn {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: bold;
+  padding: 18px 50px;
+  background: var(--pink);
+  color: white;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all .1s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.start-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--border); }
+.start-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.start-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: var(--shadow); }
+
+/* Past scores */
+.scores-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.scores-list li {
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.scores-list .badge {
+  background: var(--green);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.scores-list .badge.low { background: var(--red); color: white; }
+.scores-list .badge.mid { background: var(--orange); }
+.scores-list .badge.high { background: var(--green); }
+
+.clear-btn {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  margin-top: 10px;
+}
+.clear-btn:hover { background: var(--red); color: white; }
+
+/* ============================================================
+   TEST SCREEN — questions
+   ============================================================ */
+.question-card {
+  background: var(--paper-2);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.q-number {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.q-type-label {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 8px;
+  margin-bottom: 12px;
+}
+
+.q-prompt {
+  font-size: 19px;
+  font-weight: bold;
+  margin: 8px 0 18px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+/* Text input */
+.text-answer {
+  width: 100%;
+  font-family: inherit;
+  font-size: 18px;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  outline: none;
+  transition: all .15s;
+}
+.text-answer:focus {
+  background: white;
+  box-shadow: var(--shadow-sm);
+  transform: translate(-1px, -1px);
+}
+
+/* Multiple choice */
+.mc-options { display: flex; flex-direction: column; gap: 10px; }
+.mc-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  cursor: pointer;
+  font-size: 17px;
+  transition: all .15s;
+}
+.mc-option:hover { background: var(--pink-soft); }
+.mc-option.selected {
+  background: var(--blue);
+  color: white;
+  box-shadow: var(--shadow-sm);
+  transform: translate(-1px, -1px);
+}
+.mc-option input { display: none; }
+.mc-option .marker {
+  width: 26px; height: 26px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+.mc-option.selected .marker { background: var(--yellow); }
+
+/* True/False */
+.tf-options { display: flex; gap: 14px; }
+.tf-options .mc-option { flex: 1; justify-content: center; font-size: 20px; }
+
+/* Matching */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.match-col h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--purple);
+  text-align: center;
+}
+.match-item {
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 8px;
+  transition: all .15s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.match-item:hover { background: var(--pink-soft); }
+.match-item.selected {
+  background: var(--blue);
+  color: white;
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
+}
+.match-item.matched {
+  background: var(--green-soft);
+  cursor: default;
+}
+.match-item .badge-mini {
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: bold;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 13px;
+  min-width: 26px;
+  text-align: center;
+}
+.match-item.matched .badge-mini { background: var(--green); color: white; border-color: var(--border); }
+
+/* Order (sentence) */
+.order-bank, .order-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-height: 48px;
+  padding: 8px;
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.order-zone {
+  background: var(--green-soft);
+  border-style: solid;
+}
+.order-zone .placeholder {
+  color: #999;
+  font-style: italic;
+  align-self: center;
+  margin-left: 6px;
+  font-size: 14px;
+}
+.word-chip {
+  background: var(--yellow);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all .1s;
+}
+.word-chip:hover { transform: translate(-1px, -1px); }
+.word-chip:active { transform: translate(1px, 1px); box-shadow: none; }
+
+/* ============================================================
+   FINISH / NAV
+   ============================================================ */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+.nav-btn {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 14px 28px;
+  background: var(--paper);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all .1s;
+}
+.nav-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--border); }
+.nav-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+.nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+.nav-btn.primary { background: var(--green); }
+.nav-btn.finish { background: var(--pink); color: white; }
+
+/* ============================================================
+   RESULTS SCREEN
+   ============================================================ */
+.results-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.results-header h1 {
+  font-size: 40px;
+  margin: 0 0 6px;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 var(--yellow), 6px 6px 0 var(--border);
+}
+.score-big {
+  display: inline-block;
+  background: var(--yellow);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 30px;
+  font-size: 30px;
+  font-weight: bold;
+  box-shadow: var(--shadow);
+  margin: 10px 0;
+}
+.score-percent {
+  font-size: 22px;
+  margin-left: 10px;
+  color: var(--ink);
+}
+.score-time {
+  margin-top: 6px;
+  font-size: 16px;
+  color: #555;
+}
+
+.result-item {
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  background: var(--paper-2);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.result-item.correct { background: #ecf9d4; }
+.result-item.wrong { background: #ffe2e2; }
+
+.result-icon {
+  font-size: 30px;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.result-icon.correct { background: var(--green); color: white; }
+.result-icon.wrong { background: var(--red); color: white; }
+
+.result-body { flex: 1; min-width: 0; }
+.result-body .prompt { font-weight: bold; margin-bottom: 8px; }
+.result-body .your-answer,
+.result-body .correct-answer {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.result-body .your-answer strong,
+.result-body .correct-answer strong { color: var(--purple); }
+.result-body .correct-answer .ans { color: var(--green); font-weight: bold; }
+.result-body .your-answer .ans-wrong { color: var(--red); font-weight: bold; text-decoration: line-through; }
+.result-body .your-answer .ans-right { color: var(--green); font-weight: bold; }
+
+.no-answer { color: #888; font-style: italic; }
+
+/* ============================================================
+   MODAL (confirm)
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.active { display: flex; }
+.modal {
+  background: var(--paper-2);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  max-width: 460px;
+  box-shadow: var(--shadow);
+}
+.modal h3 { margin: 0 0 10px; color: var(--pink); }
+.modal-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 32px; }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .topbar .stopwatch { font-size: 16px; padding: 6px 14px; }
+  .topbar .home-btn, .topbar .progress { font-size: 13px; padding: 6px 10px; }
+  .page { padding: 16px 12px 60px; }
+  .question-card { padding: 18px; }
+  .q-prompt { font-size: 17px; }
+  .start-btn { font-size: 20px; padding: 14px 30px; }
+  .match-grid { grid-template-columns: 1fr; }
+  .tab { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     STICKY TOP BAR
+     ============================================================ -->
+<div class="topbar hidden" id="topbar">
+  <button class="home-btn" id="homeBtn">🏠 Home</button>
+  <div class="stopwatch" id="stopwatch">00:00</div>
+  <div class="progress" id="progress">Question 1 / 20</div>
+</div>
+
+<div class="page">
+
+  <!-- ============================================================
+       HOME SCREEN
+       ============================================================ -->
+  <div class="screen active" id="home">
+    <div class="hero">
+      <h1>English Class A1</h1>
+      <div class="subtitle">Practice tests · 4th grade</div>
+    </div>
+
+    <div class="card">
+      <h2>1. What kind of test?</h2>
+      <div class="tab-row">
+        <button class="tab active" data-kind="overall">📝 Overall test<br><small>grammar + vocab</small></button>
+        <button class="tab" data-kind="vocabulary">📚 Vocabulary only<br><small>words & translations</small></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Which unit(s)?</h2>
+      <div class="chip-row" id="unitChips">
+        <button class="chip" data-unit="unit0">Unit 0 — Get started!</button>
+        <button class="chip" data-unit="unit1">Unit 1 — Family & friends</button>
+        <button class="chip" data-unit="unit2">Unit 2 — My things</button>
+        <button class="chip" data-unit="unit3">Unit 3 — In the house</button>
+        <button class="chip" data-unit="unit4">Unit 4 — About me</button>
+        <button class="chip" data-unit="unit5">Unit 5 — Things I can do</button>
+        <button class="chip" data-unit="unit6">Unit 6 — My day</button>
+        <button class="chip" data-unit="unit7">Unit 7 — Animals</button>
+        <button class="chip" data-unit="unit8">Unit 8 — I like that!</button>
+        <button class="chip" data-unit="yearEnd">🌟 Year-end (Units 0–8)</button>
+      </div>
+      <div class="hint">Tip: you can pick more than one unit, or pick the Year-end test for a big mix.</div>
+    </div>
+
+    <div class="start-btn-wrap">
+      <button class="start-btn" id="startBtn" disabled>Start test 🚀</button>
+    </div>
+
+    <div class="card" id="scoresCard" style="display:none;">
+      <h2>📊 Your past results</h2>
+      <ul class="scores-list" id="scoresList"></ul>
+      <button class="clear-btn" id="clearScoresBtn">Clear history</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TEST SCREEN
+       ============================================================ -->
+  <div class="screen" id="test">
+    <div id="questionsContainer"></div>
+    <div class="nav-row">
+      <div></div>
+      <button class="nav-btn finish" id="finishBtn">Finish ✅</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       RESULTS SCREEN
+       ============================================================ -->
+  <div class="screen" id="results">
+    <div class="results-header">
+      <h1>All done! 🎉</h1>
+      <div class="score-big" id="scoreBig">0 / 0<span class="score-percent" id="scorePercent">(0%)</span></div>
+      <div class="score-time" id="scoreTime">Time: 00:00</div>
+    </div>
+    <div id="resultsContainer"></div>
+    <div class="start-btn-wrap">
+      <button class="start-btn" id="solveAnotherBtn">Solve another test 🔁</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     CONFIRM MODAL
+     ============================================================ -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Are you sure?</h3>
+    <p id="modalBody">Your progress on this test will be lost.</p>
+    <div class="modal-actions">
+      <button class="nav-btn" id="modalCancel">Cancel</button>
+      <button class="nav-btn finish" id="modalConfirm">Yes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   QUESTION BANKS (inlined)
+   ============================================================ */
+// ============================================================
+// QUESTION BANKS — English Class A1 (Pearson)
+// Each unit has two pools: vocabulary[] and overall[]
+// Question types:
+//   "mc"     – multiple choice (options[], answer = index)
+//   "text"   – type-in (answer = string OR [accepted strings])
+//   "tf"     – true/false (answer = "P" or "F")
+//   "match"  – matching pairs (pairs: [{left, right}], shuffled at render)
+//   "order"  – reorder words (words[], answer = string with correct order)
+// Each question: { type, prompt, ... , answer, hint? }
+// ============================================================
+
+const QUESTION_BANKS = {
+
+  // ============================================================
+  // UNIT 0 — Get started! (alphabet, numbers, colours, classroom)
+  // ============================================================
+  unit0: {
+    name: "Unit 0 — Get started!",
+    vocabulary: [
+      { type: "text", prompt: "Write the number in words: 12", answer: "twelve" },
+      { type: "text", prompt: "Write the number in words: 15", answer: "fifteen" },
+      { type: "text", prompt: "Write the number in words: 20", answer: "twenty" },
+      { type: "text", prompt: "Write the number in words: 7", answer: "seven" },
+      { type: "text", prompt: "Write the number in words: 13", answer: "thirteen" },
+      { type: "text", prompt: "Write the number in words: 30", answer: "thirty" },
+      { type: "text", prompt: "Write the number in words: 50", answer: "fifty" },
+      { type: "text", prompt: "Write the number in words: 100", answer: "a hundred" },
+      { type: "text", prompt: "Write the number in words: 18", answer: "eighteen" },
+      { type: "text", prompt: "Write the number in words: 40", answer: "forty" },
+      { type: "text", prompt: "Solve and write in words: six + six = ?", answer: "twelve" },
+      { type: "text", prompt: "Solve and write in words: eighteen - three = ?", answer: "fifteen" },
+      { type: "text", prompt: "Solve and write in words: two + eleven = ?", answer: "thirteen" },
+      { type: "text", prompt: "Solve and write in words: twenty - nine = ?", answer: "eleven" },
+      { type: "text", prompt: "Solve and write in words: seventeen - three = ?", answer: "fourteen" },
+      { type: "mc", prompt: "Choose the correct colour of the sky.", options: ["green", "blue", "red", "pink"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct colour of grass.", options: ["green", "blue", "yellow", "brown"], answer: 0 },
+      { type: "mc", prompt: "Choose the correct colour of a lemon.", options: ["red", "yellow", "purple", "black"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct colour of an elephant.", options: ["pink", "green", "grey", "blue"], answer: 2 },
+      { type: "mc", prompt: "Choose the correct colour of a flamingo.", options: ["orange", "blue", "white", "pink"], answer: 3 },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ apple", answer: "an" },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ pencil", answer: "a" },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ orange", answer: "an" },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ book", answer: "a" },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ umbrella", answer: "an" },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ egg", answer: "an" },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ sandwich", answer: "a" },
+      { type: "text", prompt: "Write 'a' or 'an' before the word: ___ elephant", answer: "an" },
+      { type: "text", prompt: "Write the plural: one box, two ___", answer: "boxes" },
+      { type: "text", prompt: "Write the plural: one pencil, six ___", answer: "pencils" },
+      { type: "text", prompt: "Write the plural: one sandwich, two ___", answer: "sandwiches" },
+      { type: "text", prompt: "Write the plural: one orange, two ___", answer: "oranges" },
+      { type: "match", prompt: "Match the Polish word with the English word.",
+        pairs: [
+          { left: "ołówek", right: "pencil" },
+          { left: "książka", right: "book" },
+          { left: "linijka", right: "ruler" },
+          { left: "nożyczki", right: "scissors" },
+          { left: "gumka", right: "rubber" }
+        ]
+      },
+      { type: "match", prompt: "Match the Polish colour with the English colour.",
+        pairs: [
+          { left: "czerwony", right: "red" },
+          { left: "niebieski", right: "blue" },
+          { left: "żółty", right: "yellow" },
+          { left: "czarny", right: "black" },
+          { left: "biały", right: "white" }
+        ]
+      },
+      { type: "match", prompt: "Match the Polish word with the English word.",
+        pairs: [
+          { left: "krzesło", right: "chair" },
+          { left: "biurko", right: "desk" },
+          { left: "tablica", right: "board" },
+          { left: "zegar", right: "clock" },
+          { left: "kosz", right: "bin" }
+        ]
+      },
+      { type: "text", prompt: "Translate to English: kanapka", answer: "sandwich" },
+      { type: "text", prompt: "Translate to English: piórnik", answer: "pencil case" },
+      { type: "text", prompt: "Translate to English: temperówka", answer: "pencil sharpener" },
+      { type: "text", prompt: "Translate to English: kredka", answer: "coloured pencil" },
+      { type: "text", prompt: "Translate to English: zeszyt", answer: "notebook" },
+      { type: "text", prompt: "Translate to English: długopis", answer: "pen" }
+    ],
+    overall: [
+      { type: "mc", prompt: "What's the missing letter? A, B, C, D, E, F, G, ___, I", options: ["J", "H", "K", "L"], answer: 1 },
+      { type: "mc", prompt: "How do you spell 'Brown'?", options: ["B-R-A-W-N", "B-R-O-N", "B-R-O-W-N", "B-R-O-V-N"], answer: 2 },
+      { type: "text", prompt: "Complete the dialogue: A: What's your name? B: ___ Anna.", answer: "I'm" },
+      { type: "text", prompt: "Complete: A: How do you spell that? B: B-R-O-W-N. The surname is ___.", answer: "Brown" },
+      { type: "mc", prompt: "Which is a classroom instruction the teacher says?", options: ["I'm ready", "Can you help me?", "Open your books", "What does that mean?"], answer: 2 },
+      { type: "mc", prompt: "Which is a question a student says?", options: ["Sit down", "Stand up", "Close your books", "Can you repeat that?"], answer: 3 },
+      { type: "text", prompt: "Complete the number sequence in words: ten, twenty, thirty, ___, fifty", answer: "forty" },
+      { type: "text", prompt: "Complete the number sequence in words: sixty, seventy, eighty, ___, a hundred", answer: "ninety" },
+      { type: "text", prompt: "Write the number in words: 16", answer: "sixteen" },
+      { type: "text", prompt: "Write the number in words: 19", answer: "nineteen" },
+      { type: "mc", prompt: "Choose the correct sentence.", options: ["The elephant is green.", "The elephant are grey.", "The elephant is grey.", "Elephant the is grey."], answer: 2 },
+      { type: "mc", prompt: "Choose the correct sentence.", options: ["Flamingoes are pink.", "Flamingoes is pink.", "Flamingoes are pinks.", "Flamingoes pink are."], answer: 0 },
+      { type: "text", prompt: "Fill in: It's ___ book. (one book)", answer: "a" },
+      { type: "text", prompt: "Fill in: They're ___. (more than one pencil)", answer: "pencils" },
+      { type: "text", prompt: "Translate to English: ołówek", answer: "pencil" },
+      { type: "match", prompt: "Match the number with the word.",
+        pairs: [
+          { left: "1", right: "one" },
+          { left: "5", right: "five" },
+          { left: "10", right: "ten" },
+          { left: "11", right: "eleven" },
+          { left: "20", right: "twenty" }
+        ]
+      },
+      { type: "tf", prompt: "True or False: 'an apple' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'a orange' is correct.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'two boxes' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'three sandwichs' is correct.", answer: "F" }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 1 — Family and friends
+  // ============================================================
+  unit1: {
+    name: "Unit 1 — Family and friends",
+    vocabulary: [
+      { type: "text", prompt: "Translate to English: matka", answer: "mother" },
+      { type: "text", prompt: "Translate to English: ojciec", answer: "father" },
+      { type: "text", prompt: "Translate to English: siostra", answer: "sister" },
+      { type: "text", prompt: "Translate to English: brat", answer: "brother" },
+      { type: "text", prompt: "Translate to English: babcia", answer: "grandmother", alt: ["granny", "grandma"] },
+      { type: "text", prompt: "Translate to English: dziadek", answer: "grandfather", alt: ["grandad", "grandpa"] },
+      { type: "text", prompt: "Translate to English: ciocia", answer: "aunt" },
+      { type: "text", prompt: "Translate to English: wujek", answer: "uncle" },
+      { type: "text", prompt: "Translate to English: kuzyn", answer: "cousin" },
+      { type: "text", prompt: "Translate to English: syn", answer: "son" },
+      { type: "text", prompt: "Translate to English: córka", answer: "daughter" },
+      { type: "text", prompt: "Translate to English: rodzice", answer: "parents" },
+      { type: "text", prompt: "Translate to English: Wielka Brytania", answer: "the UK" },
+      { type: "text", prompt: "Translate to English: Stany Zjednoczone", answer: "the USA" },
+      { type: "text", prompt: "Translate to English: Polska", answer: "Poland" },
+      { type: "text", prompt: "Translate to English: Włochy", answer: "Italy" },
+      { type: "text", prompt: "Translate to English: Hiszpania", answer: "Spain" },
+      { type: "text", prompt: "Translate to English: Francja", answer: "France" },
+      { type: "text", prompt: "Translate to English: Chiny", answer: "China" },
+      { type: "text", prompt: "Nationality of a person from Poland (English word):", answer: "Polish" },
+      { type: "text", prompt: "Nationality of a person from Spain:", answer: "Spanish" },
+      { type: "text", prompt: "Nationality of a person from Italy:", answer: "Italian" },
+      { type: "text", prompt: "Nationality of a person from France:", answer: "French" },
+      { type: "text", prompt: "Nationality of a person from China:", answer: "Chinese" },
+      { type: "text", prompt: "Nationality of a person from the UK:", answer: "British" },
+      { type: "text", prompt: "Nationality of a person from the USA:", answer: "American" },
+      { type: "match", prompt: "Match the English word with its Polish meaning.",
+        pairs: [
+          { left: "aunt", right: "ciocia" },
+          { left: "uncle", right: "wujek" },
+          { left: "cousin", right: "kuzyn" },
+          { left: "son", right: "syn" },
+          { left: "daughter", right: "córka" }
+        ]
+      },
+      { type: "match", prompt: "Match the country with its nationality.",
+        pairs: [
+          { left: "Poland", right: "Polish" },
+          { left: "Italy", right: "Italian" },
+          { left: "Spain", right: "Spanish" },
+          { left: "France", right: "French" },
+          { left: "China", right: "Chinese" }
+        ]
+      },
+      { type: "match", prompt: "Match the place with its Polish meaning.",
+        pairs: [
+          { left: "at home", right: "w domu" },
+          { left: "at school", right: "w szkole" },
+          { left: "in the park", right: "w parku" },
+          { left: "in the garden", right: "w ogrodzie" },
+          { left: "on holiday", right: "na wakacjach" }
+        ]
+      },
+      { type: "mc", prompt: "Which is the odd one out?", options: ["Chinese", "Spain", "the UK"], answer: 0 },
+      { type: "mc", prompt: "Which is the odd one out?", options: ["the USA", "Italian", "the UK"], answer: 1 },
+      { type: "mc", prompt: "Which is the odd one out?", options: ["France", "Poland", "American"], answer: 2 },
+      { type: "mc", prompt: "Which is the odd one out?", options: ["Spanish", "British", "China"], answer: 2 },
+      { type: "text", prompt: "Translate to English: na przyjęciu", answer: "at a party" },
+      { type: "text", prompt: "Translate to English: najlepszy przyjaciel", answer: "best friend" }
+    ],
+    overall: [
+      { type: "mc", prompt: "Choose the correct verb: You ___ ten.", options: ["am", "is", "are", "be"], answer: 2 },
+      { type: "mc", prompt: "Choose the correct verb: She ___ my sister.", options: ["am", "is", "are", "be"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct verb: They ___ at school.", options: ["am", "is", "are", "be"], answer: 2 },
+      { type: "mc", prompt: "Choose the correct verb: I ___ from Poland.", options: ["am", "is", "are", "be"], answer: 0 },
+      { type: "mc", prompt: "Choose the correct verb: We ___ classmates.", options: ["am", "is", "are", "be"], answer: 2 },
+      { type: "text", prompt: "Write the short form: I am ten. → I ___ ten.", answer: "'m", alt: ["am"] },
+      { type: "text", prompt: "Write the short form: She is nine. → She ___ nine.", answer: "'s", alt: ["is"] },
+      { type: "text", prompt: "Write the short form: They are here. → They ___ here.", answer: "'re", alt: ["are"] },
+      { type: "text", prompt: "Complete with my, your, his or her: Alex is a boy. This is ___ bike.", answer: "his" },
+      { type: "text", prompt: "Complete with my, your, his or her: Anna is a girl. This is ___ bag.", answer: "her" },
+      { type: "text", prompt: "Complete with my, your, his or her: I'm Tom. This is ___ cat.", answer: "my" },
+      { type: "text", prompt: "Complete: Mark's father is Paul. So Paul is ___ father.", answer: "Mark's" },
+      { type: "text", prompt: "Complete: Rose's daughter is Lucy. So Lucy is ___ daughter.", answer: "Rose's" },
+      { type: "text", prompt: "Make negative (short form): Dug is French. → Dug ___ French.", answer: "isn't" },
+      { type: "text", prompt: "Make negative (short form): They are Polish. → They ___ Polish.", answer: "aren't" },
+      { type: "text", prompt: "Make negative (short form): I am happy. → I ___ happy.", answer: "'m not", alt: ["am not"] },
+      { type: "tf", prompt: "Sentence correct? 'My name is Anna.'", answer: "P" },
+      { type: "tf", prompt: "Sentence correct? 'i am from poland.' (capital letters)", answer: "F" },
+      { type: "tf", prompt: "Sentence correct? 'Jack and i are best friends.'", answer: "F" },
+      { type: "tf", prompt: "Sentence correct? 'She is Italian.'", answer: "P" },
+      { type: "mc", prompt: "Choose the correct response: 'Mum, this is Lucas.'", options: ["Be careful!", "Hello, Lucas. Nice to meet you.", "Hold this, please.", "What's up?"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct response: 'Nice to meet you.'", options: ["Yes, please.", "Nice to meet you too.", "I've got it.", "Sorry."], answer: 1 },
+      { type: "text", prompt: "Translate to English: ulubiony", answer: "favourite" },
+      { type: "text", prompt: "Translate to English: blisko", answer: "near" },
+      { type: "text", prompt: "Translate to English: sławny", answer: "famous" },
+      { type: "text", prompt: "Capital letters! Write correctly: 'my friend is from france.'", answer: "My friend is from France." },
+      { type: "text", prompt: "Capital letters! Write correctly: 'i am polish.'", answer: "I am Polish." }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 2 — My things (clothes, this/that/these/those, to be ?)
+  // ============================================================
+  unit2: {
+    name: "Unit 2 — My things",
+    vocabulary: [
+      { type: "text", prompt: "Translate to English: spodnie", answer: "trousers" },
+      { type: "text", prompt: "Translate to English: dżinsy", answer: "jeans" },
+      { type: "text", prompt: "Translate to English: koszulka z krótkim rękawem", answer: "T-shirt" },
+      { type: "text", prompt: "Translate to English: buty", answer: "shoes" },
+      { type: "text", prompt: "Translate to English: trampki, buty sportowe", answer: "trainers" },
+      { type: "text", prompt: "Translate to English: kurtka", answer: "jacket" },
+      { type: "text", prompt: "Translate to English: płaszcz", answer: "coat" },
+      { type: "text", prompt: "Translate to English: czapka", answer: "cap" },
+      { type: "text", prompt: "Translate to English: sukienka", answer: "dress" },
+      { type: "text", prompt: "Translate to English: spódnica", answer: "skirt" },
+      { type: "text", prompt: "Translate to English: bluza z kapturem", answer: "hoodie" },
+      { type: "text", prompt: "Translate to English: bluza, sweter", answer: "jumper" },
+      { type: "text", prompt: "Translate to English: koszula", answer: "shirt" },
+      { type: "text", prompt: "Translate to English: dres", answer: "tracksuit" },
+      { type: "text", prompt: "Translate to English: buty, kozaki (wysokie)", answer: "boots" },
+      { type: "text", prompt: "Translate to English: bluzka, koszulka", answer: "top" },
+      { type: "text", prompt: "Translate to English: duży", answer: "big" },
+      { type: "text", prompt: "Translate to English: mały", answer: "small" },
+      { type: "text", prompt: "Translate to English: długi", answer: "long" },
+      { type: "text", prompt: "Translate to English: krótki", answer: "short" },
+      { type: "text", prompt: "Translate to English: nowy", answer: "new" },
+      { type: "text", prompt: "Translate to English: stary", answer: "old" },
+      { type: "text", prompt: "Translate to English: fajny", answer: "cool" },
+      { type: "text", prompt: "Translate to English: nudny", answer: "boring" },
+      { type: "text", prompt: "Translate to English: plecak", answer: "backpack" },
+      { type: "text", prompt: "Translate to English: telefon komórkowy", answer: "mobile phone" },
+      { type: "text", prompt: "Translate to English: rower górski", answer: "mountain bike" },
+      { type: "text", prompt: "Translate to English: deskorolka", answer: "skateboard" },
+      { type: "text", prompt: "Translate to English: konsola do gier", answer: "games console" },
+      { type: "text", prompt: "Translate to English: laptop", answer: "laptop computer", alt: ["laptop"] },
+      { type: "text", prompt: "Opposite of 'big' is:", answer: "small" },
+      { type: "text", prompt: "Opposite of 'long' is:", answer: "short" },
+      { type: "text", prompt: "Opposite of 'new' is:", answer: "old" },
+      { type: "text", prompt: "Opposite of 'cool' is:", answer: "boring" },
+      { type: "match", prompt: "Match the clothes with their Polish meaning.",
+        pairs: [
+          { left: "trousers", right: "spodnie" },
+          { left: "jacket", right: "kurtka" },
+          { left: "hoodie", right: "bluza z kapturem" },
+          { left: "dress", right: "sukienka" },
+          { left: "boots", right: "kozaki" }
+        ]
+      },
+      { type: "match", prompt: "Match the adjective with its opposite.",
+        pairs: [
+          { left: "big", right: "small" },
+          { left: "long", right: "short" },
+          { left: "new", right: "old" },
+          { left: "cool", right: "boring" }
+        ]
+      },
+      { type: "match", prompt: "Match the thing with its Polish meaning.",
+        pairs: [
+          { left: "backpack", right: "plecak" },
+          { left: "mobile phone", right: "telefon komórkowy" },
+          { left: "mountain bike", right: "rower górski" },
+          { left: "skateboard", right: "deskorolka" },
+          { left: "games console", right: "konsola do gier" }
+        ]
+      }
+    ],
+    overall: [
+      { type: "mc", prompt: "Choose: ___ is my T-shirt. (one, near me)", options: ["This", "These", "That", "Those"], answer: 0 },
+      { type: "mc", prompt: "Choose: ___ are my trainers. (more than one, near me)", options: ["This", "These", "That", "Those"], answer: 1 },
+      { type: "mc", prompt: "Choose: ___ is Alex's cap. (one, far from me)", options: ["This", "These", "That", "Those"], answer: 2 },
+      { type: "mc", prompt: "Choose: ___ are Dad's jeans. (more than one, far from me)", options: ["This", "These", "That", "Those"], answer: 3 },
+      { type: "text", prompt: "Complete with is or are: The T-shirt ___ blue.", answer: "is" },
+      { type: "text", prompt: "Complete with is or are: The shoes ___ brown.", answer: "are" },
+      { type: "text", prompt: "Complete with is or are: The jeans ___ blue.", answer: "are" },
+      { type: "text", prompt: "Complete with is or are: The dress ___ yellow.", answer: "is" },
+      { type: "text", prompt: "Make a question: You are ten. → ___ you ten?", answer: "Are" },
+      { type: "text", prompt: "Make a question: He is a superhero. → ___ he a superhero?", answer: "Is" },
+      { type: "text", prompt: "Make a question: They are happy. → ___ they happy?", answer: "Are" },
+      { type: "text", prompt: "Short answer: Are you ready? Yes, ___ ___.", answer: "I am" },
+      { type: "text", prompt: "Short answer: Is he a teacher? No, ___ ___.", answer: "he isn't" },
+      { type: "text", prompt: "Short answer: Are they happy? Yes, ___ ___.", answer: "they are" },
+      { type: "text", prompt: "Complete with 'too': Her skirt is ___ long. (it's not OK — the skirt has a problem)", answer: "too" },
+      { type: "mc", prompt: "What does 'too small' mean?", options: ["very nice", "the wrong size — too tight", "very expensive", "very old"], answer: 1 },
+      { type: "mc", prompt: "Asking for personal information: '___ are you from?'", options: ["What", "Who", "Where", "How"], answer: 2 },
+      { type: "mc", prompt: "Asking for personal information: '___ old are you?'", options: ["What", "Who", "Where", "How"], answer: 3 },
+      { type: "mc", prompt: "Asking for personal information: '___'s your favourite music?'", options: ["What", "Who", "Where", "How"], answer: 0 },
+      { type: "mc", prompt: "Asking for personal information: '___'s your favourite singer?'", options: ["What", "Who", "Where", "How"], answer: 1 },
+      { type: "tf", prompt: "True or False: 'These is my trainers.' is correct.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'That T-shirt is cool.' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'Are you Italian?' — 'Yes, I are.' is correct.", answer: "F" },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["they", "OK", "Are", "?"], answer: "Are they OK?" },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["he", "Is", "a", "superhero", "?"], answer: "Is he a superhero?" },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["is", "it", "What", "?"], answer: "What is it?" }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 3 — In the house (there is/are, prepositions)
+  // ============================================================
+  unit3: {
+    name: "Unit 3 — In the house",
+    vocabulary: [
+      { type: "text", prompt: "Translate to English: łazienka", answer: "bathroom" },
+      { type: "text", prompt: "Translate to English: sypialnia", answer: "bedroom" },
+      { type: "text", prompt: "Translate to English: kuchnia", answer: "kitchen" },
+      { type: "text", prompt: "Translate to English: pokój dzienny, salon", answer: "living room" },
+      { type: "text", prompt: "Translate to English: garaż", answer: "garage" },
+      { type: "text", prompt: "Translate to English: ogród", answer: "garden" },
+      { type: "text", prompt: "Translate to English: drzwi", answer: "door" },
+      { type: "text", prompt: "Translate to English: okno", answer: "window" },
+      { type: "text", prompt: "Translate to English: ściana", answer: "wall" },
+      { type: "text", prompt: "Translate to English: podłoga", answer: "floor" },
+      { type: "text", prompt: "Translate to English: fotel", answer: "armchair" },
+      { type: "text", prompt: "Translate to English: wanna", answer: "bath" },
+      { type: "text", prompt: "Translate to English: łóżko", answer: "bed" },
+      { type: "text", prompt: "Translate to English: krzesło", answer: "chair" },
+      { type: "text", prompt: "Translate to English: biurko", answer: "desk" },
+      { type: "text", prompt: "Translate to English: lodówka", answer: "fridge" },
+      { type: "text", prompt: "Translate to English: kanapa, sofa", answer: "sofa" },
+      { type: "text", prompt: "Translate to English: stół", answer: "table" },
+      { type: "text", prompt: "Translate to English: szafa", answer: "wardrobe" },
+      { type: "text", prompt: "Translate to English: dywan", answer: "carpet" },
+      { type: "text", prompt: "Translate to English: poduszka", answer: "cushion" },
+      { type: "text", prompt: "Translate to English: lampa", answer: "lamp" },
+      { type: "text", prompt: "Translate to English: roślina doniczkowa", answer: "plant" },
+      { type: "text", prompt: "Translate to English: plakat", answer: "poster" },
+      { type: "text", prompt: "Translate to English: telewizor", answer: "television", alt: ["TV"] },
+      { type: "text", prompt: "Translate to English: za (np. za sofą)", answer: "behind" },
+      { type: "text", prompt: "Translate to English: w (środku)", answer: "in" },
+      { type: "text", prompt: "Translate to English: przed", answer: "in front of" },
+      { type: "text", prompt: "Translate to English: obok", answer: "next to" },
+      { type: "text", prompt: "Translate to English: na (np. na stole)", answer: "on" },
+      { type: "text", prompt: "Translate to English: pod", answer: "under" },
+      { type: "match", prompt: "Match the room with its Polish meaning.",
+        pairs: [
+          { left: "bathroom", right: "łazienka" },
+          { left: "kitchen", right: "kuchnia" },
+          { left: "living room", right: "salon" },
+          { left: "garage", right: "garaż" },
+          { left: "bedroom", right: "sypialnia" }
+        ]
+      },
+      { type: "match", prompt: "Match the furniture with its Polish meaning.",
+        pairs: [
+          { left: "wardrobe", right: "szafa" },
+          { left: "fridge", right: "lodówka" },
+          { left: "armchair", right: "fotel" },
+          { left: "bath", right: "wanna" },
+          { left: "desk", right: "biurko" }
+        ]
+      },
+      { type: "match", prompt: "Match the preposition with its Polish meaning.",
+        pairs: [
+          { left: "behind", right: "za" },
+          { left: "in front of", right: "przed" },
+          { left: "next to", right: "obok" },
+          { left: "under", right: "pod" },
+          { left: "on", right: "na" }
+        ]
+      }
+    ],
+    overall: [
+      { type: "text", prompt: "Complete with 'There is' or 'There are': ___ a fridge in the kitchen.", answer: "There is" },
+      { type: "text", prompt: "Complete with 'There is' or 'There are': ___ four chairs.", answer: "There are" },
+      { type: "text", prompt: "Complete with 'There is' or 'There are': ___ two windows.", answer: "There are" },
+      { type: "text", prompt: "Complete with 'There is' or 'There are': ___ a sofa in the living room.", answer: "There is" },
+      { type: "text", prompt: "Make negative: There is a bike. → There ___ a bike.", answer: "isn't" },
+      { type: "text", prompt: "Make negative: There are dogs. → There ___ ___ dogs.", answer: "aren't any" },
+      { type: "text", prompt: "Make a question: There is a tree. → ___ ___ a tree?", answer: "Is there" },
+      { type: "text", prompt: "Make a question: There are people. → ___ ___ ___ people?", answer: "Are there any" },
+      { type: "text", prompt: "Short answer: Is there a TV? Yes, ___ ___.", answer: "there is" },
+      { type: "text", prompt: "Short answer: Are there any books? No, ___ ___.", answer: "there aren't" },
+      { type: "mc", prompt: "Choose the correct preposition: The cat is ___ the sofa. (sitting on top)", options: ["under", "on", "in", "behind"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct preposition: The ball is ___ the table. (below)", options: ["under", "on", "in", "behind"], answer: 0 },
+      { type: "mc", prompt: "Choose the correct preposition: The juice is ___ the fridge. (inside)", options: ["under", "on", "in", "behind"], answer: 2 },
+      { type: "mc", prompt: "Choose the correct preposition: The lamp is ___ the desk. (close to, beside)", options: ["under", "next to", "in", "behind"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct response: 'Would you like a sandwich?'", options: ["Yes, please.", "Nice to meet you.", "Let me show you.", "It's upstairs."], answer: 0 },
+      { type: "mc", prompt: "Choose the correct response: 'Where's the bathroom?'", options: ["Yes, please.", "Hello!", "It's upstairs.", "Thank you."], answer: 2 },
+      { type: "mc", prompt: "Choose the correct response: 'Hello. Please, come in.'", options: ["No, thank you.", "Thank you.", "Let me show you.", "Sorry."], answer: 1 },
+      { type: "tf", prompt: "True or False: 'There is some books on the desk.' is correct.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'There aren't any plants in the garden.' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'Is there a TV in the bedroom?' is correct.", answer: "P" },
+      { type: "text", prompt: "Add apostrophes: 'There isnt a desk in my bedroom.'", answer: "There isn't a desk in my bedroom." },
+      { type: "text", prompt: "Add apostrophes: 'Theres a plant.'", answer: "There's a plant." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["a", "There's", "sofa", "the", "in", "room", "living"], answer: "There's a sofa in the living room." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["any", "aren't", "There", "books"], answer: "There aren't any books." }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 4 — About me (have got, body, personality)
+  // ============================================================
+  unit4: {
+    name: "Unit 4 — About me",
+    vocabulary: [
+      { type: "text", prompt: "Translate to English: uszy", answer: "ears" },
+      { type: "text", prompt: "Translate to English: oczy", answer: "eyes" },
+      { type: "text", prompt: "Translate to English: usta", answer: "mouth" },
+      { type: "text", prompt: "Translate to English: nos", answer: "nose" },
+      { type: "text", prompt: "Translate to English: zęby", answer: "teeth" },
+      { type: "text", prompt: "Translate to English: włosy", answer: "hair" },
+      { type: "text", prompt: "Translate to English: kręcone (włosy)", answer: "curly" },
+      { type: "text", prompt: "Translate to English: proste (włosy)", answer: "straight" },
+      { type: "text", prompt: "Translate to English: faliste (włosy)", answer: "wavy" },
+      { type: "text", prompt: "Translate to English: nastroszone (włosy)", answer: "spiky" },
+      { type: "text", prompt: "Translate to English: blond (włosy)", answer: "blond" },
+      { type: "text", prompt: "Translate to English: ciemne (włosy)", answer: "dark" },
+      { type: "text", prompt: "Translate to English: rude (włosy)", answer: "red" },
+      { type: "text", prompt: "Translate to English: ramię", answer: "arm" },
+      { type: "text", prompt: "Translate to English: ciało", answer: "body" },
+      { type: "text", prompt: "Translate to English: palce u ręki", answer: "fingers" },
+      { type: "text", prompt: "Translate to English: stopa", answer: "foot" },
+      { type: "text", prompt: "Translate to English: ręka, dłoń", answer: "hand" },
+      { type: "text", prompt: "Translate to English: głowa", answer: "head" },
+      { type: "text", prompt: "Translate to English: noga", answer: "leg" },
+      { type: "text", prompt: "Translate to English: szyja", answer: "neck" },
+      { type: "text", prompt: "Translate to English: palce u stopy", answer: "toes" },
+      { type: "text", prompt: "Translate to English: przyjazny", answer: "friendly" },
+      { type: "text", prompt: "Translate to English: śmieszny, wesoły", answer: "funny" },
+      { type: "text", prompt: "Translate to English: pomocny", answer: "helpful" },
+      { type: "text", prompt: "Translate to English: miły", answer: "nice" },
+      { type: "text", prompt: "Translate to English: wysportowany", answer: "sporty" },
+      { type: "text", prompt: "Translate to English: mądry, sprytny", answer: "clever" },
+      { type: "text", prompt: "Plural of 'foot':", answer: "feet" },
+      { type: "text", prompt: "Plural of 'tooth':", answer: "teeth" },
+      { type: "text", prompt: "Plural of 'finger':", answer: "fingers" },
+      { type: "text", prompt: "Plural of 'toe':", answer: "toes" },
+      { type: "match", prompt: "Match the body part with its Polish meaning.",
+        pairs: [
+          { left: "head", right: "głowa" },
+          { left: "hand", right: "ręka" },
+          { left: "leg", right: "noga" },
+          { left: "neck", right: "szyja" },
+          { left: "foot", right: "stopa" }
+        ]
+      },
+      { type: "match", prompt: "Match the hair type with its Polish meaning.",
+        pairs: [
+          { left: "curly", right: "kręcone" },
+          { left: "straight", right: "proste" },
+          { left: "wavy", right: "faliste" },
+          { left: "spiky", right: "nastroszone" },
+          { left: "blond", right: "blond" }
+        ]
+      },
+      { type: "match", prompt: "Match the personality adjective with its Polish meaning.",
+        pairs: [
+          { left: "friendly", right: "przyjazny" },
+          { left: "funny", right: "wesoły" },
+          { left: "helpful", right: "pomocny" },
+          { left: "clever", right: "mądry" },
+          { left: "sporty", right: "wysportowany" }
+        ]
+      }
+    ],
+    overall: [
+      { type: "text", prompt: "Complete with 've got or 's got: Alex ___ big feet.", answer: "'s got" },
+      { type: "text", prompt: "Complete with 've got or 's got: I ___ long arms.", answer: "'ve got" },
+      { type: "text", prompt: "Complete with 've got or 's got: We ___ a new house.", answer: "'ve got" },
+      { type: "text", prompt: "Complete with 've got or 's got: She ___ green eyes.", answer: "'s got" },
+      { type: "text", prompt: "Make negative: Jen has got blond hair. → Jen ___ ___ blond hair.", answer: "hasn't got" },
+      { type: "text", prompt: "Make negative: They have got big heads. → They ___ ___ big heads.", answer: "haven't got" },
+      { type: "text", prompt: "Make a question: You have got a brother. → ___ you ___ a brother?", answer: "Have got" },
+      { type: "text", prompt: "Make a question: She has got a pet. → ___ she ___ a pet?", answer: "Has got" },
+      { type: "text", prompt: "Short answer: Have you got a pen? Yes, ___ ___.", answer: "I have" },
+      { type: "text", prompt: "Short answer: Has she got a brother? No, ___ ___.", answer: "she hasn't" },
+      { type: "text", prompt: "Complete with its, our, your or their: We've got a dog. This is ___ dog.", answer: "our" },
+      { type: "text", prompt: "Complete with its, our, your or their: They've got a cat. This is ___ cat.", answer: "their" },
+      { type: "text", prompt: "Complete with its, our, your or their: You've got a bike. This is ___ bike.", answer: "your" },
+      { type: "text", prompt: "Complete with its, our, your or their: The robot hasn't got ___ battery.", answer: "its" },
+      { type: "mc", prompt: "Choose the correct response: 'I'm so sorry!'", options: ["No problem.", "Nice to meet you.", "Yes, please.", "Hello!"], answer: 0 },
+      { type: "mc", prompt: "Choose the correct response: 'Sorry, my mistake.'", options: ["Bye!", "That's all right.", "I'm hungry.", "Stand up."], answer: 1 },
+      { type: "mc", prompt: "Choose the correct response: 'Are you OK?'", options: ["Yes, I'm fine.", "Hello.", "Please come in.", "Be careful."], answer: 0 },
+      { type: "tf", prompt: "True or False: 'She have got long hair.' is correct.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'They haven't got a dog.' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'Has he got a brother?' is correct.", answer: "P" },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["Have", "got", "brown", "eyes", "you", "?"], answer: "Have you got brown eyes?" },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["got", "She", "long", "has", "hair"], answer: "She has got long hair." },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["Has", "got", "your", "dad", "curly", "hair", "?"], answer: "Has your dad got curly hair?" }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 5 — Things I can do (can, action verbs)
+  // ============================================================
+  unit5: {
+    name: "Unit 5 — Things I can do",
+    vocabulary: [
+      { type: "text", prompt: "Translate to English: grać (np. w przedstawieniu)", answer: "act" },
+      { type: "text", prompt: "Translate to English: wspinać się", answer: "climb" },
+      { type: "text", prompt: "Translate to English: gotować", answer: "cook" },
+      { type: "text", prompt: "Translate to English: nurkować", answer: "dive" },
+      { type: "text", prompt: "Translate to English: rysować", answer: "draw" },
+      { type: "text", prompt: "Translate to English: naprawiać", answer: "fix" },
+      { type: "text", prompt: "Translate to English: latać", answer: "fly" },
+      { type: "text", prompt: "Translate to English: skakać", answer: "jump" },
+      { type: "text", prompt: "Translate to English: czytać", answer: "read" },
+      { type: "text", prompt: "Translate to English: jeździć (na czymś)", answer: "ride" },
+      { type: "text", prompt: "Translate to English: biegać", answer: "run" },
+      { type: "text", prompt: "Translate to English: śpiewać", answer: "sing" },
+      { type: "text", prompt: "Translate to English: jeździć na deskorolce", answer: "skateboard" },
+      { type: "text", prompt: "Translate to English: pływać", answer: "swim" },
+      { type: "text", prompt: "Translate to English: pisać", answer: "write" },
+      { type: "text", prompt: "Translate to English: utalentowany", answer: "talented" },
+      { type: "text", prompt: "Translate to English: po szkole", answer: "after school" },
+      { type: "text", prompt: "Translate to English: klub", answer: "club" },
+      { type: "text", prompt: "Translate to English: język", answer: "language" },
+      { type: "text", prompt: "Translate to English: uczyć się", answer: "learn" },
+      { type: "text", prompt: "Translate to English: uczyć (kogoś)", answer: "teach" },
+      { type: "text", prompt: "Translate to English: nauczyciel", answer: "teacher" },
+      { type: "text", prompt: "Translate to English: ważny", answer: "important" },
+      { type: "text", prompt: "Translate to English: słyszeć", answer: "hear" },
+      { type: "text", prompt: "Collocation: ___ a poster (zrobić plakat)", answer: "make" },
+      { type: "text", prompt: "Collocation: ___ cupcakes (upiec babeczki)", answer: "make" },
+      { type: "text", prompt: "Collocation: ___ computer games", answer: "play" },
+      { type: "text", prompt: "Collocation: ___ football", answer: "play" },
+      { type: "text", prompt: "Collocation: ___ the piano", answer: "play" },
+      { type: "text", prompt: "Collocation: ___ a bike", answer: "ride" },
+      { type: "text", prompt: "Collocation: ___ a horse", answer: "ride" },
+      { type: "match", prompt: "Match the action verb with its Polish meaning.",
+        pairs: [
+          { left: "climb", right: "wspinać się" },
+          { left: "swim", right: "pływać" },
+          { left: "draw", right: "rysować" },
+          { left: "sing", right: "śpiewać" },
+          { left: "fix", right: "naprawiać" }
+        ]
+      },
+      { type: "match", prompt: "Match the verb with the noun (collocation).",
+        pairs: [
+          { left: "play", right: "football" },
+          { left: "make", right: "cupcakes" },
+          { left: "ride", right: "a bike" },
+          { left: "read", right: "a book" }
+        ]
+      },
+      { type: "match", prompt: "Match the suggestion with the response.",
+        pairs: [
+          { left: "Let's go to the park!", right: "Great idea!" },
+          { left: "Let's go ice skating!", right: "I'm not sure." },
+          { left: "We can make cupcakes!", right: "I agree!" },
+          { left: "Let's do something fun!", right: "Let's do that!" }
+        ]
+      }
+    ],
+    overall: [
+      { type: "mc", prompt: "Choose the correct sentence:", options: ["I can to swim.", "I can swim.", "I cans swim.", "I am swim."], answer: 1 },
+      { type: "mc", prompt: "Choose the correct sentence:", options: ["She can't sings.", "She can't sing.", "She no can sing.", "She cans not sing."], answer: 1 },
+      { type: "text", prompt: "Make a question: He can play the guitar. → ___ ___ play the guitar?", answer: "Can he" },
+      { type: "text", prompt: "Make a question: They can fly. → ___ ___ fly?", answer: "Can they" },
+      { type: "text", prompt: "Short answer: Can you swim? Yes, ___ ___.", answer: "I can" },
+      { type: "text", prompt: "Short answer: Can he run fast? No, ___ ___.", answer: "he can't" },
+      { type: "text", prompt: "Negative (short form): I can dance. → I ___ dance.", answer: "can't" },
+      { type: "text", prompt: "Negative (short form): They can sing. → They ___ sing.", answer: "can't" },
+      { type: "text", prompt: "Complete: My dad ___ play football very well. (can / can't — he is good)", answer: "can" },
+      { type: "text", prompt: "Complete: I ___ fix the camera. (can / can't — I'm not good at it)", answer: "can't" },
+      { type: "mc", prompt: "Choose the correct response: 'Let's go to the park!'", options: ["I agree!", "No problem.", "Be careful!", "Thank you."], answer: 0 },
+      { type: "mc", prompt: "Choose the correct response: 'Let's go ice skating!'", options: ["Nice to meet you.", "Great idea!", "Sorry.", "Hello."], answer: 1 },
+      { type: "mc", prompt: "Choose: ___ play football! (suggestion)", options: ["We can to", "Let's", "Are", "Can"], answer: 1 },
+      { type: "text", prompt: "Complete with 'and' or 'but': I can run ___ I can jump.", answer: "and" },
+      { type: "text", prompt: "Complete with 'and' or 'but': She can sing ___ she can't act.", answer: "but" },
+      { type: "tf", prompt: "True or False: 'Can you swim?' — 'Yes, I can.' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'She cans play the piano.' is correct.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'I can't to fly.' is correct.", answer: "F" },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["Can", "fly", "Superdug", "?"], answer: "Can Superdug fly?" },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["the", "play", "I", "piano", "can"], answer: "I can play the piano." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["can't", "but", "I", "can", "I", "sing", "dance"], answer: "I can sing but I can't dance." }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 6 — My day (daily activities, days, months,
+  // Present Simple affirmative, adverbs of frequency, telling the time)
+  // ============================================================
+  unit6: {
+    name: "Unit 6 — My day",
+    vocabulary: [
+      // Daily activities
+      { type: "text", prompt: "Translate to English: wstawać (rano)", answer: "get up" },
+      { type: "text", prompt: "Translate to English: brać prysznic", answer: "have a shower" },
+      { type: "text", prompt: "Translate to English: jeść śniadanie", answer: "have breakfast" },
+      { type: "text", prompt: "Translate to English: jeść lunch", answer: "have lunch" },
+      { type: "text", prompt: "Translate to English: jeść obiad/kolację", answer: "have dinner" },
+      { type: "text", prompt: "Translate to English: iść do szkoły", answer: "go to school" },
+      { type: "text", prompt: "Translate to English: mieć lekcje", answer: "have lessons" },
+      { type: "text", prompt: "Translate to English: oglądać telewizję", answer: "watch TV" },
+      { type: "text", prompt: "Translate to English: słuchać muzyki", answer: "listen to music" },
+      { type: "text", prompt: "Translate to English: odrabiać pracę domową", answer: "do my homework" },
+      { type: "text", prompt: "Translate to English: spotykać się z przyjaciółmi", answer: "hang out with my friends" },
+      { type: "text", prompt: "Translate to English: posprzątać pokój", answer: "tidy my room" },
+      { type: "text", prompt: "Translate to English: iść spać", answer: "go to bed" },
+      // Collocations with have / do / go / get / watch / listen / hang / tidy
+      { type: "text", prompt: "Choose the verb: ___ a shower", answer: "have" },
+      { type: "text", prompt: "Choose the verb: ___ breakfast", answer: "have" },
+      { type: "text", prompt: "Choose the verb: ___ lessons", answer: "have" },
+      { type: "text", prompt: "Choose the verb: ___ TV", answer: "watch" },
+      { type: "text", prompt: "Choose the verb: ___ to music", answer: "listen" },
+      { type: "text", prompt: "Choose the verb: ___ my homework", answer: "do" },
+      { type: "text", prompt: "Choose the verb: ___ up (in the morning)", answer: "get" },
+      { type: "text", prompt: "Choose the verb: ___ to bed", answer: "go" },
+      { type: "text", prompt: "Choose the verb: ___ my room", answer: "tidy" },
+      { type: "text", prompt: "Choose the verb: ___ out with my friends", answer: "hang" },
+      // Days of the week
+      { type: "text", prompt: "Translate to English: poniedziałek", answer: "Monday" },
+      { type: "text", prompt: "Translate to English: wtorek", answer: "Tuesday" },
+      { type: "text", prompt: "Translate to English: środa", answer: "Wednesday" },
+      { type: "text", prompt: "Translate to English: czwartek", answer: "Thursday" },
+      { type: "text", prompt: "Translate to English: piątek", answer: "Friday" },
+      { type: "text", prompt: "Translate to English: sobota", answer: "Saturday" },
+      { type: "text", prompt: "Translate to English: niedziela", answer: "Sunday" },
+      { type: "text", prompt: "Days of the week: Monday, Tuesday, ___, Thursday", answer: "Wednesday" },
+      { type: "text", prompt: "Days of the week: Thursday, Friday, ___, Sunday", answer: "Saturday" },
+      { type: "text", prompt: "Days of the week: ___, Tuesday, Wednesday", answer: "Monday" },
+      // Months
+      { type: "text", prompt: "Translate to English: styczeń", answer: "January" },
+      { type: "text", prompt: "Translate to English: luty", answer: "February" },
+      { type: "text", prompt: "Translate to English: marzec", answer: "March" },
+      { type: "text", prompt: "Translate to English: kwiecień", answer: "April" },
+      { type: "text", prompt: "Translate to English: maj", answer: "May" },
+      { type: "text", prompt: "Translate to English: czerwiec", answer: "June" },
+      { type: "text", prompt: "Translate to English: lipiec", answer: "July" },
+      { type: "text", prompt: "Translate to English: sierpień", answer: "August" },
+      { type: "text", prompt: "Translate to English: wrzesień", answer: "September" },
+      { type: "text", prompt: "Translate to English: październik", answer: "October" },
+      { type: "text", prompt: "Translate to English: listopad", answer: "November" },
+      { type: "text", prompt: "Translate to English: grudzień", answer: "December" },
+      { type: "text", prompt: "Months: January, ___, March", answer: "February" },
+      { type: "text", prompt: "Months: May, June, ___, August", answer: "July" },
+      { type: "text", prompt: "Months: September, ___, November", answer: "October" },
+      // Adverbs of frequency
+      { type: "text", prompt: "Translate to English: zawsze (100%)", answer: "always" },
+      { type: "text", prompt: "Translate to English: zazwyczaj", answer: "usually" },
+      { type: "text", prompt: "Translate to English: często", answer: "often" },
+      { type: "text", prompt: "Translate to English: czasami", answer: "sometimes" },
+      { type: "text", prompt: "Translate to English: nigdy (0%)", answer: "never" },
+      // Matching
+      { type: "match", prompt: "Match the daily activity with its Polish meaning.",
+        pairs: [
+          { left: "get up", right: "wstawać" },
+          { left: "have breakfast", right: "jeść śniadanie" },
+          { left: "go to school", right: "iść do szkoły" },
+          { left: "have lessons", right: "mieć lekcje" },
+          { left: "go to bed", right: "iść spać" }
+        ]
+      },
+      { type: "match", prompt: "Match the verb with the daily activity.",
+        pairs: [
+          { left: "watch", right: "TV" },
+          { left: "listen to", right: "music" },
+          { left: "do", right: "my homework" },
+          { left: "tidy", right: "my room" },
+          { left: "have", right: "a shower" }
+        ]
+      },
+      { type: "match", prompt: "Match the day with its Polish name.",
+        pairs: [
+          { left: "Monday", right: "poniedziałek" },
+          { left: "Wednesday", right: "środa" },
+          { left: "Friday", right: "piątek" },
+          { left: "Saturday", right: "sobota" },
+          { left: "Sunday", right: "niedziela" }
+        ]
+      },
+      { type: "match", prompt: "Match the month with its Polish name.",
+        pairs: [
+          { left: "January", right: "styczeń" },
+          { left: "April", right: "kwiecień" },
+          { left: "July", right: "lipiec" },
+          { left: "September", right: "wrzesień" },
+          { left: "December", right: "grudzień" }
+        ]
+      },
+      { type: "match", prompt: "Match the adverb with its Polish meaning.",
+        pairs: [
+          { left: "always", right: "zawsze" },
+          { left: "usually", right: "zazwyczaj" },
+          { left: "often", right: "często" },
+          { left: "sometimes", right: "czasami" },
+          { left: "never", right: "nigdy" }
+        ]
+      }
+    ],
+    overall: [
+      // Present Simple — 3rd person -s rules
+      { type: "text", prompt: "Add -s/-es/-ies: He ___ (watch) TV.", answer: "watches" },
+      { type: "text", prompt: "Add -s/-es/-ies: She ___ (have) breakfast.", answer: "has" },
+      { type: "text", prompt: "Add -s/-es/-ies: Dad ___ (make) sandwiches.", answer: "makes" },
+      { type: "text", prompt: "Add -s/-es/-ies: Dave ___ (fix) things.", answer: "fixes" },
+      { type: "text", prompt: "Add -s/-es/-ies: Diana ___ (do) her homework.", answer: "does" },
+      { type: "text", prompt: "Add -s/-es/-ies: Greg ___ (tidy) his room.", answer: "tidies" },
+      { type: "text", prompt: "Add -s/-es/-ies: My cat ___ (climb) trees.", answer: "climbs" },
+      { type: "text", prompt: "Add -s/-es/-ies: She ___ (go) to school.", answer: "goes" },
+      { type: "text", prompt: "Add -s/-es/-ies: He ___ (play) football.", answer: "plays" },
+      { type: "text", prompt: "Add -s/-es/-ies: My sister ___ (run) fast.", answer: "runs" },
+      { type: "text", prompt: "Add -s/-es/-ies: Anna ___ (write) stories.", answer: "writes" },
+      { type: "text", prompt: "Add -s/-es/-ies: Tom ___ (take) photos.", answer: "takes" },
+      // Choose correct form
+      { type: "mc", prompt: "Choose the correct form: I ___ to bed early.", options: ["go", "goes"], answer: 0 },
+      { type: "mc", prompt: "Choose the correct form: We ___ out with our friends.", options: ["hang", "hangs"], answer: 0 },
+      { type: "mc", prompt: "Choose the correct form: Barry ___ to music in his room.", options: ["listen", "listens"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct form: Mum ___ great food!", options: ["cook", "cooks"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct form: The girls ___ well.", options: ["draw", "draws"], answer: 0 },
+      { type: "mc", prompt: "Choose the correct form: My sister ___ great pictures.", options: ["take", "takes"], answer: 1 },
+      // Adverbs of frequency placement
+      { type: "order", prompt: "Put the words in order:",
+        words: ["always", "We", "our", "homework", "do"], answer: "We always do our homework." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["is", "Anna", "never", "late"], answer: "Anna is never late." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["listens", "sometimes", "to", "music", "Nell"], answer: "Nell sometimes listens to music." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["football", "often", "The", "boys", "play"], answer: "The boys often play football." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["early", "usually", "Grandad", "gets", "up"], answer: "Grandad usually gets up early." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["watch", "TV", "We", "never", "in", "the", "morning"], answer: "We never watch TV in the morning." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["always", "They", "go", "to", "bed", "early", "on", "Mondays"], answer: "They always go to bed early on Mondays." },
+      // Telling the time
+      { type: "text", prompt: "Telling the time: 6:00 — It's six ___.", answer: "o'clock" },
+      { type: "text", prompt: "Telling the time: 6:15 — It's quarter ___ six.", answer: "past" },
+      { type: "text", prompt: "Telling the time: 6:30 — It's ___ past six.", answer: "half" },
+      { type: "text", prompt: "Telling the time: 6:45 — It's quarter ___ seven.", answer: "to" },
+      { type: "text", prompt: "Telling the time: 6:10 — It's ten ___ six.", answer: "past" },
+      { type: "text", prompt: "Telling the time: 6:50 — It's ten ___ seven.", answer: "to" },
+      { type: "text", prompt: "What time is it? Write in words: 5:00", answer: "It's five o'clock", alt: ["It's five o'clock.", "five o'clock"] },
+      { type: "text", prompt: "What time is it? Write in words: 9:00", answer: "It's nine o'clock", alt: ["It's nine o'clock.", "nine o'clock"] },
+      { type: "text", prompt: "What time is it? Write in words: 7:30", answer: "It's half past seven", alt: ["It's half past seven.", "half past seven"] },
+      { type: "text", prompt: "What time is it? Write in words: 10:15", answer: "It's quarter past ten", alt: ["It's quarter past ten.", "quarter past ten"] },
+      { type: "text", prompt: "What time is it? Write in words: 8:45", answer: "It's quarter to nine", alt: ["It's quarter to nine.", "quarter to nine"] },
+      { type: "text", prompt: "What time is it? Write in words: 4:10", answer: "It's ten past four", alt: ["It's ten past four.", "ten past four"] },
+      // Multiple choice — Present Simple
+      { type: "mc", prompt: "Choose the correct sentence:",
+        options: ["She watch TV.", "She watches TV.", "She watchs TV.", "She watchess TV."], answer: 1 },
+      { type: "mc", prompt: "Choose the correct sentence:",
+        options: ["He do his homework.", "He doing his homework.", "He does his homework.", "He dos his homework."], answer: 2 },
+      { type: "mc", prompt: "Choose the correct sentence:",
+        options: ["Greg tidys his room.", "Greg tidies his room.", "Greg tidyes his room.", "Greg tidy his room."], answer: 1 },
+      // True/False
+      { type: "tf", prompt: "True or False: 'She have got long hair.' is correct.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'Anna always is late.' is correct.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'My dad gets up early.' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'I never watch TV in the morning.' is correct.", answer: "P" },
+      { type: "tf", prompt: "True or False: 'He goes to bed at ten o'clock.' is correct.", answer: "P" },
+      // Reading comprehension snippets
+      { type: "tf", prompt: "Mandy says: 'I usually have orange juice and cornflakes for breakfast.' True or False: She always has milk and eggs.", answer: "F" },
+      { type: "tf", prompt: "Mandy says: 'I ride my bike to school.' True or False: She walks to school.", answer: "F" }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 7 — Animals (wild animals, pets, Present Simple
+  // negative & questions, money, buying tickets, adjectives)
+  // ============================================================
+  unit7: {
+    name: "Unit 7 — Animals",
+    vocabulary: [
+      // Wild animals
+      { type: "text", prompt: "Translate to English: ptak", answer: "bird" },
+      { type: "text", prompt: "Translate to English: motyl", answer: "butterfly" },
+      { type: "text", prompt: "Translate to English: krokodyl", answer: "crocodile" },
+      { type: "text", prompt: "Translate to English: słoń", answer: "elephant" },
+      { type: "text", prompt: "Translate to English: ryba", answer: "fish" },
+      { type: "text", prompt: "Translate to English: mucha", answer: "fly" },
+      { type: "text", prompt: "Translate to English: żaba", answer: "frog" },
+      { type: "text", prompt: "Translate to English: żyrafa", answer: "giraffe" },
+      { type: "text", prompt: "Translate to English: kangur", answer: "kangaroo" },
+      { type: "text", prompt: "Translate to English: lew", answer: "lion" },
+      { type: "text", prompt: "Translate to English: małpa", answer: "monkey" },
+      { type: "text", prompt: "Translate to English: wąż", answer: "snake" },
+      { type: "text", prompt: "Translate to English: pająk", answer: "spider" },
+      { type: "text", prompt: "Translate to English: tygrys", answer: "tiger" },
+      { type: "text", prompt: "Translate to English: wieloryb", answer: "whale" },
+      // Pets
+      { type: "text", prompt: "Translate to English: kot", answer: "cat" },
+      { type: "text", prompt: "Translate to English: pies", answer: "dog" },
+      { type: "text", prompt: "Translate to English: złota rybka", answer: "goldfish" },
+      { type: "text", prompt: "Translate to English: chomik", answer: "hamster" },
+      { type: "text", prompt: "Translate to English: papuga", answer: "parrot" },
+      { type: "text", prompt: "Translate to English: królik", answer: "rabbit" },
+      { type: "text", prompt: "Translate to English: żółw", answer: "tortoise" },
+      { type: "text", prompt: "Translate to English: iguana", answer: "iguana" },
+      { type: "text", prompt: "Translate to English: szczeniak", answer: "puppy" },
+      // Adjectives
+      { type: "text", prompt: "Translate to English: uroczy", answer: "cute" },
+      { type: "text", prompt: "Translate to English: niebezpieczny", answer: "dangerous" },
+      { type: "text", prompt: "Translate to English: szybki", answer: "fast" },
+      { type: "text", prompt: "Translate to English: wolny (powolny)", answer: "slow" },
+      { type: "text", prompt: "Translate to English: silny", answer: "strong" },
+      { type: "text", prompt: "Translate to English: brzydki", answer: "ugly" },
+      // Other
+      { type: "text", prompt: "Translate to English: funt (waluta)", answer: "pound" },
+      { type: "text", prompt: "Translate to English: bilet", answer: "ticket" },
+      { type: "text", prompt: "Translate to English: zoo", answer: "zoo" },
+      { type: "text", prompt: "Translate to English: jedzenie", answer: "food" },
+      { type: "text", prompt: "Translate to English: woda", answer: "water" },
+      { type: "text", prompt: "Translate to English: pić", answer: "drink" },
+      { type: "text", prompt: "Translate to English: jeść", answer: "eat" },
+      { type: "text", prompt: "Translate to English: spać", answer: "sleep" },
+      { type: "text", prompt: "Translate to English: liście", answer: "leaves" },
+      { type: "text", prompt: "Translate to English: rośliny", answer: "plants" },
+      // Matching
+      { type: "match", prompt: "Match the wild animal with its Polish name.",
+        pairs: [
+          { left: "elephant", right: "słoń" },
+          { left: "giraffe", right: "żyrafa" },
+          { left: "monkey", right: "małpa" },
+          { left: "tiger", right: "tygrys" },
+          { left: "whale", right: "wieloryb" }
+        ]
+      },
+      { type: "match", prompt: "Match the small creature with its Polish name.",
+        pairs: [
+          { left: "butterfly", right: "motyl" },
+          { left: "spider", right: "pająk" },
+          { left: "fly", right: "mucha" },
+          { left: "snake", right: "wąż" },
+          { left: "frog", right: "żaba" }
+        ]
+      },
+      { type: "match", prompt: "Match the pet with its Polish name.",
+        pairs: [
+          { left: "cat", right: "kot" },
+          { left: "dog", right: "pies" },
+          { left: "hamster", right: "chomik" },
+          { left: "parrot", right: "papuga" },
+          { left: "tortoise", right: "żółw" }
+        ]
+      },
+      { type: "match", prompt: "Match the adjective with its Polish meaning.",
+        pairs: [
+          { left: "cute", right: "uroczy" },
+          { left: "dangerous", right: "niebezpieczny" },
+          { left: "fast", right: "szybki" },
+          { left: "slow", right: "wolny" },
+          { left: "ugly", right: "brzydki" }
+        ]
+      },
+      { type: "match", prompt: "Match the adjective with its opposite.",
+        pairs: [
+          { left: "fast", right: "slow" },
+          { left: "cute", right: "ugly" },
+          { left: "strong", right: "weak" },
+          { left: "dangerous", right: "safe" }
+        ]
+      },
+      // Odd one out
+      { type: "mc", prompt: "Which is the odd one out?", options: ["bird", "butterfly", "fly", "kangaroo"], answer: 3 },
+      { type: "mc", prompt: "Which is the odd one out?", options: ["crocodile", "snake", "tiger", "elephant"], answer: 0 },
+      { type: "mc", prompt: "Which is the odd one out?", options: ["monkey", "fish", "frog", "whale"], answer: 0 }
+    ],
+    overall: [
+      // Present Simple — negative (don't / doesn't)
+      { type: "text", prompt: "Make negative: I go to school. → I ___ ___ to school.", answer: "don't go" },
+      { type: "text", prompt: "Make negative: She likes cats. → She ___ ___ cats.", answer: "doesn't like" },
+      { type: "text", prompt: "Make negative: They eat fish. → They ___ ___ fish.", answer: "don't eat" },
+      { type: "text", prompt: "Make negative: He plays football. → He ___ ___ football.", answer: "doesn't play" },
+      { type: "text", prompt: "Make negative: We get up early. → We ___ ___ up early.", answer: "don't get" },
+      { type: "text", prompt: "Make negative: My dad watches TV. → My dad ___ ___ TV.", answer: "doesn't watch" },
+      { type: "text", prompt: "Complete with don't or doesn't: I ___ go to school at the weekend.", answer: "don't" },
+      { type: "text", prompt: "Complete with don't or doesn't: She ___ get up early on Sunday.", answer: "doesn't" },
+      { type: "text", prompt: "Complete with don't or doesn't: They ___ play tennis on Monday.", answer: "don't" },
+      { type: "text", prompt: "Complete with don't or doesn't: Lucas ___ play computer games on weekdays.", answer: "doesn't" },
+      // Present Simple — questions (Do / Does)
+      { type: "text", prompt: "Make a question: You like dogs. → ___ you like dogs?", answer: "Do" },
+      { type: "text", prompt: "Make a question: She speaks Polish. → ___ she speak Polish?", answer: "Does" },
+      { type: "text", prompt: "Make a question: They play football. → ___ they play football?", answer: "Do" },
+      { type: "text", prompt: "Make a question: He has a pet. → ___ he have a pet?", answer: "Does" },
+      { type: "text", prompt: "Make a question: We hang out together. → ___ we hang out together?", answer: "Do" },
+      // Short answers
+      { type: "text", prompt: "Short answer: Do you like cats? Yes, ___ ___.", answer: "I do" },
+      { type: "text", prompt: "Short answer: Does she play tennis? No, ___ ___.", answer: "she doesn't" },
+      { type: "text", prompt: "Short answer: Do they have a dog? Yes, ___ ___.", answer: "they do" },
+      { type: "text", prompt: "Short answer: Does he speak English? Yes, ___ ___.", answer: "he does" },
+      { type: "text", prompt: "Short answer: Do you live in Poland? No, ___ ___.", answer: "I don't" },
+      // Multiple choice
+      { type: "mc", prompt: "Choose the correct sentence:",
+        options: ["She don't like cats.", "She doesn't likes cats.", "She doesn't like cats.", "She not like cats."], answer: 2 },
+      { type: "mc", prompt: "Choose the correct sentence:",
+        options: ["Do he play football?", "Does he plays football?", "Does he play football?", "He does play football?"], answer: 2 },
+      { type: "mc", prompt: "Choose the correct sentence:",
+        options: ["I no want a dog.", "I don't want a dog.", "I doesn't want a dog.", "I am not want a dog."], answer: 1 },
+      { type: "mc", prompt: "Choose the correct response: 'Can I help you?'",
+        options: ["Can I have a ticket, please?", "Would you like a ticket?", "Yes, I have a ticket.", "I'm fine, thanks."], answer: 0 },
+      { type: "mc", prompt: "Choose the correct response: 'That's ten pounds ninety.'",
+        options: ["The money's here.", "Here you are.", "No problem.", "Hello!"], answer: 1 },
+      { type: "mc", prompt: "Choose the correct response: 'Here are your tickets.'",
+        options: ["Thanks.", "No, they aren't.", "Goodbye.", "Yes, please."], answer: 0 },
+      // Money — pounds
+      { type: "text", prompt: "Write the price in words: £4.20", answer: "four pounds twenty", alt: ["four twenty"] },
+      { type: "text", prompt: "Write the price in words: £8.50", answer: "eight pounds fifty", alt: ["eight fifty"] },
+      { type: "text", prompt: "Write the price in words: £10.00", answer: "ten pounds" },
+      // True/False
+      { type: "tf", prompt: "True or False: 'A spider can fly.' (Pająk potrafi latać.)", answer: "F" },
+      { type: "tf", prompt: "True or False: 'A whale can swim.' (Wieloryb potrafi pływać.)", answer: "P" },
+      { type: "tf", prompt: "True or False: 'A frog is very tall.' (Żaba jest bardzo wysoka.)", answer: "F" },
+      { type: "tf", prompt: "True or False: 'A tortoise is fast.' (Żółw jest szybki.)", answer: "F" },
+      { type: "tf", prompt: "True or False: 'A tiger is dangerous.' (Tygrys jest niebezpieczny.)", answer: "P" },
+      { type: "tf", prompt: "True or False: 'He don't like cats.' is correct English.", answer: "F" },
+      { type: "tf", prompt: "True or False: 'Does she play the piano?' is correct English.", answer: "P" },
+      // Order
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["Do", "like", "you", "dogs", "?"], answer: "Do you like dogs?" },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["Does", "play", "she", "tennis", "?"], answer: "Does she play tennis?" },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["don't", "I", "cats", "like"], answer: "I don't like cats." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["doesn't", "He", "early", "get", "up"], answer: "He doesn't get up early." }
+    ]
+  },
+
+  // ============================================================
+  // UNIT 8 — I like that! (sports, love/like/hate + -ing,
+  // object pronouns, question words, weather, healthy lifestyle)
+  // ============================================================
+  unit8: {
+    name: "Unit 8 — I like that!",
+    vocabulary: [
+      // Sports
+      { type: "text", prompt: "Translate to English: badminton", answer: "badminton" },
+      { type: "text", prompt: "Translate to English: koszykówka", answer: "basketball" },
+      { type: "text", prompt: "Translate to English: kolarstwo (jazda na rowerze)", answer: "cycling" },
+      { type: "text", prompt: "Translate to English: piłka nożna", answer: "football" },
+      { type: "text", prompt: "Translate to English: hokej", answer: "hockey" },
+      { type: "text", prompt: "Translate to English: jazda na łyżwach", answer: "ice-skating" },
+      { type: "text", prompt: "Translate to English: jazda na rolkach", answer: "roller skating" },
+      { type: "text", prompt: "Translate to English: żeglowanie", answer: "sailing" },
+      { type: "text", prompt: "Translate to English: jazda na deskorolce", answer: "skateboarding" },
+      { type: "text", prompt: "Translate to English: jazda na nartach", answer: "skiing" },
+      { type: "text", prompt: "Translate to English: pływanie", answer: "swimming" },
+      { type: "text", prompt: "Translate to English: tenis stołowy", answer: "table tennis" },
+      { type: "text", prompt: "Translate to English: taekwondo", answer: "taekwondo" },
+      { type: "text", prompt: "Translate to English: tenis", answer: "tennis" },
+      { type: "text", prompt: "Translate to English: siatkówka", answer: "volleyball" },
+      { type: "text", prompt: "Translate to English: windsurfing", answer: "windsurfing" },
+      // Weather
+      { type: "text", prompt: "Translate to English: pochmurny", answer: "cloudy" },
+      { type: "text", prompt: "Translate to English: zimny", answer: "cold" },
+      { type: "text", prompt: "Translate to English: gorący", answer: "hot" },
+      { type: "text", prompt: "Translate to English: deszczowy", answer: "rainy" },
+      { type: "text", prompt: "Translate to English: śnieżny", answer: "snowy" },
+      { type: "text", prompt: "Translate to English: słoneczny", answer: "sunny" },
+      { type: "text", prompt: "Translate to English: ciepły", answer: "warm" },
+      { type: "text", prompt: "Translate to English: wietrzny", answer: "windy" },
+      // Seasons
+      { type: "text", prompt: "Translate to English: wiosna", answer: "spring" },
+      { type: "text", prompt: "Translate to English: lato", answer: "summer" },
+      { type: "text", prompt: "Translate to English: jesień", answer: "autumn" },
+      { type: "text", prompt: "Translate to English: zima", answer: "winter" },
+      // Healthy lifestyle
+      { type: "text", prompt: "Translate to English: myć zęby", answer: "brush your teeth" },
+      { type: "text", prompt: "Translate to English: ćwiczyć (uprawiać sport)", answer: "do exercise" },
+      { type: "text", prompt: "Translate to English: pić dużo wody", answer: "drink a lot of water" },
+      { type: "text", prompt: "Translate to English: jeść owoce i warzywa", answer: "eat fruit and vegetables" },
+      { type: "text", prompt: "Translate to English: chodzić wcześnie spać", answer: "go to bed early" },
+      // Matching
+      { type: "match", prompt: "Match the sport with its Polish name.",
+        pairs: [
+          { left: "swimming", right: "pływanie" },
+          { left: "cycling", right: "kolarstwo" },
+          { left: "skiing", right: "narty" },
+          { left: "sailing", right: "żeglowanie" },
+          { left: "volleyball", right: "siatkówka" }
+        ]
+      },
+      { type: "match", prompt: "Match the sport with its Polish name.",
+        pairs: [
+          { left: "ice-skating", right: "łyżwy" },
+          { left: "roller skating", right: "rolki" },
+          { left: "skateboarding", right: "deskorolka" },
+          { left: "table tennis", right: "tenis stołowy" },
+          { left: "badminton", right: "badminton" }
+        ]
+      },
+      { type: "match", prompt: "Match the weather with its Polish meaning.",
+        pairs: [
+          { left: "sunny", right: "słonecznie" },
+          { left: "rainy", right: "deszczowo" },
+          { left: "snowy", right: "śnieżnie" },
+          { left: "windy", right: "wietrznie" },
+          { left: "cloudy", right: "pochmurno" }
+        ]
+      },
+      { type: "match", prompt: "Match the season with its weather.",
+        pairs: [
+          { left: "summer", right: "hot" },
+          { left: "winter", right: "cold" },
+          { left: "spring", right: "sunny" },
+          { left: "autumn", right: "rainy" }
+        ]
+      },
+      // do / go / play with sports
+      { type: "text", prompt: "Use do, go or play: I ___ swimming.", answer: "go" },
+      { type: "text", prompt: "Use do, go or play: I ___ football.", answer: "play" },
+      { type: "text", prompt: "Use do, go or play: I ___ taekwondo.", answer: "do" },
+      { type: "text", prompt: "Use do, go or play: I ___ tennis.", answer: "play" },
+      { type: "text", prompt: "Use do, go or play: I ___ cycling.", answer: "go" },
+      { type: "text", prompt: "Use do, go or play: I ___ basketball.", answer: "play" },
+      { type: "text", prompt: "Use do, go or play: I ___ skiing.", answer: "go" },
+      { type: "text", prompt: "Use do, go or play: I ___ volleyball.", answer: "play" },
+      { type: "text", prompt: "Use do, go or play: I ___ skateboarding.", answer: "go" },
+      { type: "text", prompt: "Use do, go or play: I ___ ice-skating.", answer: "go" }
+    ],
+    overall: [
+      // love / like / don't like / hate + -ing
+      { type: "text", prompt: "Use the -ing form: I love ___ (swim).", answer: "swimming" },
+      { type: "text", prompt: "Use the -ing form: She hates ___ (cook).", answer: "cooking" },
+      { type: "text", prompt: "Use the -ing form: He likes ___ (play) football.", answer: "playing" },
+      { type: "text", prompt: "Use the -ing form: We don't like ___ (get) up early.", answer: "getting" },
+      { type: "text", prompt: "Use the -ing form: They love ___ (eat) pizza.", answer: "eating" },
+      { type: "text", prompt: "Use the -ing form: I hate ___ (do) my homework.", answer: "doing" },
+      { type: "text", prompt: "Use the -ing form: She loves ___ (sing).", answer: "singing" },
+      { type: "text", prompt: "Use the -ing form: He doesn't like ___ (run).", answer: "running" },
+      // Object pronouns
+      { type: "text", prompt: "Replace with a pronoun: I like Anna. → I like ___.", answer: "her" },
+      { type: "text", prompt: "Replace with a pronoun: I see Tom. → I see ___.", answer: "him" },
+      { type: "text", prompt: "Replace with a pronoun: We love our dog. → We love ___.", answer: "it" },
+      { type: "text", prompt: "Replace with a pronoun: She helps my brother and me. → She helps ___.", answer: "us" },
+      { type: "text", prompt: "Replace with a pronoun: I know Tom and Anna. → I know ___.", answer: "them" },
+      { type: "text", prompt: "Pronoun for: I → ___ (object form)", answer: "me" },
+      { type: "text", prompt: "Pronoun for: he → ___ (object form)", answer: "him" },
+      { type: "text", prompt: "Pronoun for: she → ___ (object form)", answer: "her" },
+      { type: "text", prompt: "Pronoun for: we → ___ (object form)", answer: "us" },
+      { type: "text", prompt: "Pronoun for: they → ___ (object form)", answer: "them" },
+      // Question words
+      { type: "text", prompt: "Question word: ___ is your favourite sport? (My favourite sport is football.)", answer: "What" },
+      { type: "text", prompt: "Question word: ___ does she live? (She lives in London.)", answer: "Where" },
+      { type: "text", prompt: "Question word: ___ is your birthday? (It's on August 26.)", answer: "When" },
+      { type: "text", prompt: "Question word: ___ is your sports hero? (It's Irina Peters.)", answer: "Who" },
+      { type: "text", prompt: "Question word: ___ phone is it? (It's Tom's phone.)", answer: "Whose" },
+      { type: "text", prompt: "Question word: ___ ___ photos have you got? (I've got 80 photos.)", answer: "How many" },
+      // Multiple choice
+      { type: "mc", prompt: "Choose: I love ___.",
+        options: ["swim", "swimming", "to swim", "swims"], answer: 1 },
+      { type: "mc", prompt: "Choose: She doesn't like ___ early.",
+        options: ["get up", "gets up", "getting up", "got up"], answer: 2 },
+      { type: "mc", prompt: "Choose: I like Anna. I help ___.",
+        options: ["she", "her", "him", "them"], answer: 1 },
+      { type: "mc", prompt: "Choose: My friends and I love football. The teacher knows ___.",
+        options: ["we", "us", "them", "they"], answer: 1 },
+      { type: "mc", prompt: "Choose: ___ is the match? At six o'clock.",
+        options: ["What", "Where", "When", "Who"], answer: 2 },
+      { type: "mc", prompt: "Choose: ___ is your favourite teacher?",
+        options: ["What", "Where", "When", "Who"], answer: 3 },
+      { type: "mc", prompt: "Choose: ___ bag is this? It's mine.",
+        options: ["Who", "What", "Whose", "Where"], answer: 2 },
+      { type: "mc", prompt: "Choose: What's the weather like?",
+        options: ["I like sunny weather.", "It's cold and cloudy.", "Yes, it is.", "It's at six o'clock."], answer: 1 },
+      // Weather sentences
+      { type: "text", prompt: "Complete: It's ___ in summer. (gorąco)", answer: "hot" },
+      { type: "text", prompt: "Complete: It's ___ in winter. (zimno)", answer: "cold" },
+      { type: "text", prompt: "Complete: It's ___ in spring. (słonecznie)", answer: "sunny" },
+      { type: "text", prompt: "Complete: It's ___ in autumn. (deszczowo)", answer: "rainy" },
+      // Healthy lifestyle
+      { type: "tf", prompt: "True or False (healthy habit): 'A healthy teenager drinks a lot of water.'", answer: "P" },
+      { type: "tf", prompt: "True or False (healthy habit): 'A healthy teenager eats a lot of chocolate.'", answer: "F" },
+      { type: "tf", prompt: "True or False (healthy habit): 'A healthy teenager goes to bed early.'", answer: "P" },
+      { type: "tf", prompt: "True or False (healthy habit): 'A healthy teenager brushes their teeth after every meal.'", answer: "P" },
+      { type: "tf", prompt: "True or False (healthy habit): 'A healthy teenager sleeps three hours a night.'", answer: "F" },
+      // Order
+      { type: "order", prompt: "Put the words in order:",
+        words: ["love", "I", "swimming"], answer: "I love swimming." },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["She", "cooking", "hates"], answer: "She hates cooking." },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["is", "favourite", "your", "What", "sport", "?"], answer: "What is your favourite sport?" },
+      { type: "order", prompt: "Put the words in order to make a question:",
+        words: ["does", "Where", "live", "she", "?"], answer: "Where does she live?" },
+      { type: "order", prompt: "Put the words in order:",
+        words: ["like", "I", "her"], answer: "I like her." },
+      // Correct the mistakes
+      { type: "text", prompt: "Correct the verb: 'I like eat chocolate.' → I like ___ chocolate.", answer: "eating" },
+      { type: "text", prompt: "Correct the verb: 'He eat a healthy breakfast.' → He ___ a healthy breakfast.", answer: "eats" },
+      { type: "text", prompt: "Correct the verb: 'We like do sports.' → We like ___ sports.", answer: "doing" }
+    ]
+  }
+
+};
+
+// Build year-end pool by merging all units (units 0-8)
+QUESTION_BANKS.yearEnd = {
+  name: "Year-end test (Units 0–8)",
+  vocabulary: [
+    ...QUESTION_BANKS.unit0.vocabulary,
+    ...QUESTION_BANKS.unit1.vocabulary,
+    ...QUESTION_BANKS.unit2.vocabulary,
+    ...QUESTION_BANKS.unit3.vocabulary,
+    ...QUESTION_BANKS.unit4.vocabulary,
+    ...QUESTION_BANKS.unit5.vocabulary,
+    ...QUESTION_BANKS.unit6.vocabulary,
+    ...QUESTION_BANKS.unit7.vocabulary,
+    ...QUESTION_BANKS.unit8.vocabulary
+  ],
+  overall: [
+    ...QUESTION_BANKS.unit0.overall,
+    ...QUESTION_BANKS.unit1.overall,
+    ...QUESTION_BANKS.unit2.overall,
+    ...QUESTION_BANKS.unit3.overall,
+    ...QUESTION_BANKS.unit4.overall,
+    ...QUESTION_BANKS.unit5.overall,
+    ...QUESTION_BANKS.unit6.overall,
+    ...QUESTION_BANKS.unit7.overall,
+    ...QUESTION_BANKS.unit8.overall
+  ]
+};
+
+
+/* ============================================================
+   APP STATE & LOGIC
+   ============================================================ */
+
+const STATE = {
+  kind: 'overall',          // 'overall' | 'vocabulary'
+  selectedUnits: new Set(), // e.g. {'unit1', 'unit2'} or {'yearEnd'}
+  test: null,               // current test: { questions: [...], answers: [...], startedAt }
+  timerId: null,
+  pendingNav: null          // callback for modal confirm
+};
+
+const TEST_LENGTH = 20; // ~15-20 min target
+
+/* -- Utilities ---------------------------------------------- */
+function $(id) { return document.getElementById(id); }
+function $$(sel) { return document.querySelectorAll(sel); }
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickN(arr, n) {
+  return shuffle(arr).slice(0, Math.min(n, arr.length));
+}
+
+function fmtTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* -- Screen navigation -------------------------------------- */
+function showScreen(name) {
+  $$('.screen').forEach(s => s.classList.remove('active'));
+  $(name).classList.add('active');
+  const topbar = $('topbar');
+  if (name === 'test') topbar.classList.remove('hidden');
+  else topbar.classList.add('hidden');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* -- Modal -------------------------------------------------- */
+function openModal(title, body, onConfirm) {
+  $('modalTitle').textContent = title;
+  $('modalBody').textContent = body;
+  STATE.pendingNav = onConfirm;
+  $('modal').classList.add('active');
+}
+function closeModal() {
+  STATE.pendingNav = null;
+  $('modal').classList.remove('active');
+}
+$('modalCancel').addEventListener('click', closeModal);
+$('modalConfirm').addEventListener('click', () => {
+  const cb = STATE.pendingNav;
+  closeModal();
+  if (cb) cb();
+});
+
+/* -- Home: tab selection ------------------------------------ */
+$$('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    $$('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    STATE.kind = t.dataset.kind;
+    updateStartBtn();
+  });
+});
+
+/* -- Home: unit chip selection ------------------------------ */
+$$('#unitChips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    const unit = c.dataset.unit;
+    const isYearEnd = unit === 'yearEnd';
+    if (isYearEnd) {
+      // year-end is exclusive
+      STATE.selectedUnits.clear();
+      STATE.selectedUnits.add('yearEnd');
+      $$('#unitChips .chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+    } else {
+      // any non-year-end click clears year-end first
+      if (STATE.selectedUnits.has('yearEnd')) {
+        STATE.selectedUnits.delete('yearEnd');
+        $$('#unitChips .chip').forEach(x => x.classList.remove('active'));
+      }
+      if (STATE.selectedUnits.has(unit)) {
+        STATE.selectedUnits.delete(unit);
+        c.classList.remove('active');
+      } else {
+        STATE.selectedUnits.add(unit);
+        c.classList.add('active');
+      }
+    }
+    updateStartBtn();
+  });
+});
+
+function updateStartBtn() {
+  $('startBtn').disabled = STATE.selectedUnits.size === 0;
+}
+
+/* -- Home: build test on Start ----------------------------- */
+$('startBtn').addEventListener('click', () => {
+  buildAndStartTest();
+});
+
+function buildAndStartTest() {
+  // Combine pools from selected units
+  const pool = [];
+  for (const u of STATE.selectedUnits) {
+    const bank = QUESTION_BANKS[u];
+    if (!bank) continue;
+    if (STATE.kind === 'vocabulary') {
+      pool.push(...bank.vocabulary);
+    } else {
+      // overall = vocab (a bit) + grammar/overall
+      pool.push(...bank.overall);
+      // sprinkle some vocab too for a balanced overall test
+      pool.push(...pickN(bank.vocabulary, Math.ceil(bank.vocabulary.length / 3)));
+    }
+  }
+  const questions = pickN(pool, TEST_LENGTH);
+  if (questions.length === 0) return;
+
+  STATE.test = {
+    questions,
+    answers: questions.map(() => null),
+    startedAt: Date.now(),
+    elapsedAtFinish: null
+  };
+  renderTest();
+  startTimer();
+  showScreen('test');
+}
+
+/* -- Timer -------------------------------------------------- */
+function startTimer() {
+  stopTimer();
+  $('stopwatch').textContent = '00:00';
+  STATE.timerId = setInterval(() => {
+    const sec = Math.floor((Date.now() - STATE.test.startedAt) / 1000);
+    $('stopwatch').textContent = fmtTime(sec);
+  }, 1000);
+}
+function stopTimer() {
+  if (STATE.timerId) { clearInterval(STATE.timerId); STATE.timerId = null; }
+}
+
+/* -- Home button -------------------------------------------- */
+$('homeBtn').addEventListener('click', () => {
+  openModal(
+    'Go back home?',
+    'Your progress on this test will be lost.',
+    () => {
+      stopTimer();
+      STATE.test = null;
+      showScreen('home');
+    }
+  );
+});
+
+/* -- Solve another (from results) --------------------------- */
+$('solveAnotherBtn').addEventListener('click', () => {
+  STATE.test = null;
+  showScreen('home');
+  refreshScores();
+});
+
+/* -- RENDER TEST -------------------------------------------- */
+function renderTest() {
+  const container = $('questionsContainer');
+  container.innerHTML = '';
+  STATE.test.questions.forEach((q, idx) => {
+    container.appendChild(renderQuestion(q, idx));
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = STATE.test.answers.filter(a => a !== null && a !== '' && !(Array.isArray(a) && a.length === 0)).length;
+  $('progress').textContent = `Answered ${answered} / ${STATE.test.questions.length}`;
+}
+
+function renderQuestion(q, idx) {
+  const wrap = document.createElement('div');
+  wrap.className = 'question-card';
+  wrap.dataset.idx = idx;
+
+  const numBadge = `<span class="q-number">Question ${idx + 1}</span>`;
+  const typeBadge = `<span class="q-type-label">${typeLabel(q.type)}</span>`;
+  const prompt = `<div class="q-prompt">${escapeHtml(q.prompt)}</div>`;
+  wrap.innerHTML = numBadge + typeBadge + prompt;
+
+  const body = document.createElement('div');
+  body.className = 'q-body';
+
+  if (q.type === 'text') {
+    body.appendChild(renderText(q, idx));
+  } else if (q.type === 'mc') {
+    body.appendChild(renderMC(q, idx));
+  } else if (q.type === 'tf') {
+    body.appendChild(renderTF(q, idx));
+  } else if (q.type === 'match') {
+    body.appendChild(renderMatch(q, idx));
+  } else if (q.type === 'order') {
+    body.appendChild(renderOrder(q, idx));
+  }
+
+  wrap.appendChild(body);
+  return wrap;
+}
+
+function typeLabel(t) {
+  return ({
+    text:  '✏️ Type your answer',
+    mc:    '🔘 Choose one',
+    tf:    '✅ True or False',
+    match: '🔗 Match the pairs',
+    order: '🧩 Put words in order'
+  })[t] || t;
+}
+
+/* -- TEXT input --------------------------------------------- */
+function renderText(q, idx) {
+  const input = document.createElement('input');
+  input.className = 'text-answer';
+  input.type = 'text';
+  input.placeholder = 'Type your answer here…';
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.addEventListener('input', () => {
+    STATE.test.answers[idx] = input.value;
+    updateProgress();
+  });
+  return input;
+}
+
+/* -- MULTIPLE CHOICE ---------------------------------------- */
+function renderMC(q, idx) {
+  const list = document.createElement('div');
+  list.className = 'mc-options';
+  q.options.forEach((opt, oi) => {
+    const label = document.createElement('label');
+    label.className = 'mc-option';
+    label.innerHTML = `<span class="marker">${String.fromCharCode(65 + oi)}</span><span>${escapeHtml(opt)}</span>`;
+    label.addEventListener('click', () => {
+      list.querySelectorAll('.mc-option').forEach(x => x.classList.remove('selected'));
+      label.classList.add('selected');
+      STATE.test.answers[idx] = oi;
+      updateProgress();
+    });
+    list.appendChild(label);
+  });
+  return list;
+}
+
+/* -- TRUE / FALSE ------------------------------------------- */
+function renderTF(q, idx) {
+  const list = document.createElement('div');
+  list.className = 'tf-options';
+  [['P','✅ True (Prawda)'], ['F','❌ False (Fałsz)']].forEach(([val, txt]) => {
+    const label = document.createElement('label');
+    label.className = 'mc-option';
+    label.innerHTML = `<span>${txt}</span>`;
+    label.addEventListener('click', () => {
+      list.querySelectorAll('.mc-option').forEach(x => x.classList.remove('selected'));
+      label.classList.add('selected');
+      STATE.test.answers[idx] = val;
+      updateProgress();
+    });
+    list.appendChild(label);
+  });
+  return list;
+}
+
+/* -- MATCH -------------------------------------------------- */
+function renderMatch(q, idx) {
+  const wrap = document.createElement('div');
+  const leftItems = q.pairs.map(p => p.left);
+  const rightItems = shuffle(q.pairs.map(p => p.right));
+
+  const grid = document.createElement('div');
+  grid.className = 'match-grid';
+
+  const leftCol = document.createElement('div');
+  leftCol.className = 'match-col';
+  leftCol.innerHTML = '<h4>Left side</h4>';
+
+  const rightCol = document.createElement('div');
+  rightCol.className = 'match-col';
+  rightCol.innerHTML = '<h4>Right side</h4>';
+
+  // State for this match question
+  const matchState = {
+    pickedLeft: null,
+    pickedRight: null,
+    pairs: {} // left-text -> right-text
+  };
+
+  STATE.test.answers[idx] = matchState.pairs;
+
+  function refresh() {
+    leftCol.querySelectorAll('.match-item').forEach(el => {
+      const v = el.dataset.value;
+      el.classList.remove('selected', 'matched');
+      if (matchState.pairs[v]) {
+        el.classList.add('matched');
+        el.querySelector('.badge-mini').textContent = pairLabel(v);
+      } else {
+        el.querySelector('.badge-mini').textContent = '?';
+      }
+      if (matchState.pickedLeft === v) el.classList.add('selected');
+    });
+    rightCol.querySelectorAll('.match-item').forEach(el => {
+      const v = el.dataset.value;
+      el.classList.remove('selected', 'matched');
+      // a right is matched if it appears as a value in the pairs map
+      const isMatched = Object.values(matchState.pairs).includes(v);
+      if (isMatched) {
+        el.classList.add('matched');
+        el.querySelector('.badge-mini').textContent = rightLabel(v);
+      } else {
+        el.querySelector('.badge-mini').textContent = '?';
+      }
+      if (matchState.pickedRight === v) el.classList.add('selected');
+    });
+    updateProgress();
+  }
+
+  function pairLabel(leftV) {
+    // assign number based on order on the left
+    return String(leftItems.indexOf(leftV) + 1);
+  }
+  function rightLabel(rightV) {
+    // find the left that points to this right, then its number
+    for (const [l, r] of Object.entries(matchState.pairs)) {
+      if (r === rightV) return pairLabel(l);
+    }
+    return '?';
+  }
+
+  function tryPair() {
+    if (matchState.pickedLeft != null && matchState.pickedRight != null) {
+      // Remove any prior match for this left (re-pair)
+      delete matchState.pairs[matchState.pickedLeft];
+      // Remove any prior match where this right was used
+      for (const [l, r] of Object.entries(matchState.pairs)) {
+        if (r === matchState.pickedRight) delete matchState.pairs[l];
+      }
+      matchState.pairs[matchState.pickedLeft] = matchState.pickedRight;
+      matchState.pickedLeft = null;
+      matchState.pickedRight = null;
+      refresh();
+    }
+  }
+
+  leftItems.forEach(text => {
+    const item = document.createElement('div');
+    item.className = 'match-item';
+    item.dataset.value = text;
+    item.innerHTML = `<span>${escapeHtml(text)}</span><span class="badge-mini">?</span>`;
+    item.addEventListener('click', () => {
+      // If already matched, unpair it
+      if (matchState.pairs[text]) {
+        delete matchState.pairs[text];
+        matchState.pickedLeft = null;
+        refresh();
+        return;
+      }
+      matchState.pickedLeft = (matchState.pickedLeft === text) ? null : text;
+      refresh();
+      tryPair();
+    });
+    leftCol.appendChild(item);
+  });
+
+  rightItems.forEach(text => {
+    const item = document.createElement('div');
+    item.className = 'match-item';
+    item.dataset.value = text;
+    item.innerHTML = `<span class="badge-mini">?</span><span>${escapeHtml(text)}</span>`;
+    item.addEventListener('click', () => {
+      // If already matched, unpair it
+      for (const [l, r] of Object.entries(matchState.pairs)) {
+        if (r === text) {
+          delete matchState.pairs[l];
+          matchState.pickedRight = null;
+          refresh();
+          return;
+        }
+      }
+      matchState.pickedRight = (matchState.pickedRight === text) ? null : text;
+      refresh();
+      tryPair();
+    });
+    rightCol.appendChild(item);
+  });
+
+  grid.appendChild(leftCol);
+  grid.appendChild(rightCol);
+  wrap.appendChild(grid);
+
+  const hint = document.createElement('div');
+  hint.className = 'hint';
+  hint.textContent = 'Click a word on the left, then a word on the right to pair them. Click a paired item to unpair.';
+  wrap.appendChild(hint);
+
+  refresh();
+  return wrap;
+}
+
+/* -- ORDER (sentence builder) ------------------------------- */
+function renderOrder(q, idx) {
+  const wrap = document.createElement('div');
+
+  const zoneLabel = document.createElement('div');
+  zoneLabel.className = 'hint';
+  zoneLabel.textContent = 'Your sentence (click a word to remove it):';
+  const zone = document.createElement('div');
+  zone.className = 'order-zone';
+
+  const bankLabel = document.createElement('div');
+  bankLabel.className = 'hint';
+  bankLabel.textContent = 'Word bank (click to add):';
+  const bank = document.createElement('div');
+  bank.className = 'order-bank';
+
+  // State
+  const state = {
+    placed: [],                            // array of words in order
+    available: shuffle(q.words.slice())    // remaining
+  };
+
+  function commit() {
+    STATE.test.answers[idx] = state.placed.join(' ');
+    updateProgress();
+  }
+
+  function refresh() {
+    zone.innerHTML = '';
+    if (state.placed.length === 0) {
+      const ph = document.createElement('span');
+      ph.className = 'placeholder';
+      ph.textContent = '(empty — pick words from below)';
+      zone.appendChild(ph);
+    } else {
+      state.placed.forEach((w, i) => {
+        const chip = document.createElement('button');
+        chip.className = 'word-chip';
+        chip.type = 'button';
+        chip.textContent = w;
+        chip.addEventListener('click', () => {
+          state.available.push(state.placed[i]);
+          state.placed.splice(i, 1);
+          refresh();
+        });
+        zone.appendChild(chip);
+      });
+    }
+    bank.innerHTML = '';
+    state.available.forEach((w, i) => {
+      const chip = document.createElement('button');
+      chip.className = 'word-chip';
+      chip.type = 'button';
+      chip.textContent = w;
+      chip.addEventListener('click', () => {
+        state.placed.push(state.available[i]);
+        state.available.splice(i, 1);
+        refresh();
+      });
+      bank.appendChild(chip);
+    });
+    commit();
+  }
+
+  wrap.appendChild(zoneLabel);
+  wrap.appendChild(zone);
+  wrap.appendChild(bankLabel);
+  wrap.appendChild(bank);
+
+  refresh();
+  return wrap;
+}
+
+/* -- FINISH ------------------------------------------------- */
+$('finishBtn').addEventListener('click', () => {
+  const answered = STATE.test.answers.filter(a => a !== null && a !== '' && !(typeof a === 'object' && Object.keys(a).length === 0)).length;
+  const total = STATE.test.questions.length;
+  if (answered < total) {
+    openModal(
+      'Finish now?',
+      `You haven't answered all questions (${answered} / ${total}). Finish anyway?`,
+      () => finishTest()
+    );
+  } else {
+    finishTest();
+  }
+});
+
+function finishTest() {
+  stopTimer();
+  STATE.test.elapsedAtFinish = Math.floor((Date.now() - STATE.test.startedAt) / 1000);
+  const results = STATE.test.questions.map((q, i) => grade(q, STATE.test.answers[i]));
+  const correct = results.filter(r => r.correct).length;
+  const total = results.length;
+  const pct = Math.round((correct / total) * 100);
+
+  // Save to history
+  saveScore({
+    when: new Date().toISOString(),
+    kind: STATE.kind,
+    units: Array.from(STATE.selectedUnits),
+    score: correct,
+    total,
+    pct,
+    seconds: STATE.test.elapsedAtFinish
+  });
+
+  renderResults(results, correct, total, pct);
+  showScreen('results');
+}
+
+/* -- GRADING ------------------------------------------------ */
+function normalizeText(s) {
+  if (s == null) return '';
+  return String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function grade(q, answer) {
+  // returns { correct: bool, displayUser: string, displayCorrect: string }
+  if (q.type === 'text') {
+    const accepted = [q.answer, ...(q.alt || [])].map(normalizeText);
+    const userN = normalizeText(answer);
+    const correct = userN !== '' && accepted.includes(userN);
+    return {
+      correct,
+      displayUser: answer || '',
+      displayCorrect: q.answer
+    };
+  }
+  if (q.type === 'mc') {
+    const correct = answer === q.answer;
+    return {
+      correct,
+      displayUser: answer != null ? q.options[answer] : '',
+      displayCorrect: q.options[q.answer]
+    };
+  }
+  if (q.type === 'tf') {
+    const correct = answer === q.answer;
+    return {
+      correct,
+      displayUser: answer === 'P' ? 'True' : answer === 'F' ? 'False' : '',
+      displayCorrect: q.answer === 'P' ? 'True' : 'False'
+    };
+  }
+  if (q.type === 'match') {
+    // answer is { leftText: rightText }
+    const pairs = answer || {};
+    let allCorrect = true;
+    for (const p of q.pairs) {
+      if (pairs[p.left] !== p.right) { allCorrect = false; break; }
+    }
+    // also require all matched
+    if (Object.keys(pairs).length !== q.pairs.length) allCorrect = false;
+    const userDisplay = q.pairs.map(p => `${p.left} → ${pairs[p.left] || '?'}`).join('; ');
+    const correctDisplay = q.pairs.map(p => `${p.left} → ${p.right}`).join('; ');
+    return {
+      correct: allCorrect,
+      displayUser: userDisplay,
+      displayCorrect: correctDisplay
+    };
+  }
+  if (q.type === 'order') {
+    // Normalize: collapse spaces, remove space before punctuation, strip trailing punctuation.
+    // The student is asked to put WORDS in order — we don't penalize a missing trailing
+    // full stop or other terminal punctuation if the words themselves are correct.
+    const normalize = s => (s || '')
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([?!.,;:])/g, '$1')
+      .replace(/[?!.,;:]+$/, '')
+      .trim()
+      .toLowerCase();
+    const userStr = normalize(answer);
+    const expected = normalize(q.answer);
+    return {
+      correct: userStr === expected,
+      displayUser: answer || '',
+      displayCorrect: q.answer
+    };
+  }
+  return { correct: false, displayUser: '(?)', displayCorrect: '(?)' };
+}
+
+/* -- RESULTS RENDER ---------------------------------------- */
+function renderResults(results, correct, total, pct) {
+  $('scoreBig').innerHTML = `${correct} / ${total}<span class="score-percent">(${pct}%)</span>`;
+  $('scoreTime').textContent = `Time: ${fmtTime(STATE.test.elapsedAtFinish)}`;
+  const container = $('resultsContainer');
+  container.innerHTML = '';
+  results.forEach((r, i) => {
+    const q = STATE.test.questions[i];
+    const item = document.createElement('div');
+    item.className = 'result-item ' + (r.correct ? 'correct' : 'wrong');
+    const icon = r.correct ? '✓' : '✗';
+    const iconCls = r.correct ? 'correct' : 'wrong';
+    const userHtml = renderUserAnswer(r);
+    const correctHtml = r.correct
+      ? ''
+      : `<div class="correct-answer"><strong>Correct answer:</strong> <span class="ans">${escapeHtml(r.displayCorrect)}</span></div>`;
+    item.innerHTML = `
+      <div class="result-icon ${iconCls}">${icon}</div>
+      <div class="result-body">
+        <div class="prompt">${i + 1}. ${escapeHtml(q.prompt)}</div>
+        ${userHtml}
+        ${correctHtml}
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function renderUserAnswer(r) {
+  const txt = r.displayUser;
+  if (txt === '' || txt == null) {
+    return `<div class="your-answer"><strong>Your answer:</strong> <span class="no-answer">(no answer)</span></div>`;
+  }
+  const cls = r.correct ? 'ans-right' : 'ans-wrong';
+  return `<div class="your-answer"><strong>Your answer:</strong> <span class="${cls}">${escapeHtml(txt)}</span></div>`;
+}
+
+/* -- HISTORY (localStorage) -------------------------------- */
+const SCORES_KEY = 'englishClassA1_scores_v1';
+
+function loadScores() {
+  try {
+    return JSON.parse(localStorage.getItem(SCORES_KEY) || '[]');
+  } catch (e) { return []; }
+}
+function saveScore(entry) {
+  const all = loadScores();
+  all.unshift(entry);
+  localStorage.setItem(SCORES_KEY, JSON.stringify(all.slice(0, 50)));
+}
+function refreshScores() {
+  const all = loadScores();
+  const card = $('scoresCard');
+  if (all.length === 0) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  const list = $('scoresList');
+  list.innerHTML = '';
+  all.forEach(s => {
+    const li = document.createElement('li');
+    const date = new Date(s.when);
+    const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    const kindStr = s.kind === 'vocabulary' ? '📚 Vocab' : '📝 Overall';
+    const unitsStr = s.units.includes('yearEnd')
+      ? 'Year-end'
+      : s.units.map(u => u.replace('unit', 'U')).join(', ');
+    let badgeCls = 'low';
+    if (s.pct >= 80) badgeCls = 'high';
+    else if (s.pct >= 50) badgeCls = 'mid';
+    li.innerHTML = `
+      <div>
+        <div><strong>${kindStr}</strong> · ${escapeHtml(unitsStr)}</div>
+        <div style="font-size:13px;color:#666;">${dateStr} · ${fmtTime(s.seconds)}</div>
+      </div>
+      <span class="badge ${badgeCls}">${s.score}/${s.total} (${s.pct}%)</span>
+    `;
+    list.appendChild(li);
+  });
+}
+$('clearScoresBtn').addEventListener('click', () => {
+  openModal('Clear all results?', 'This will delete all your past scores.', () => {
+    localStorage.removeItem(SCORES_KEY);
+    refreshScores();
+  });
+});
+
+/* -- INITIAL LOAD ------------------------------------------ */
+refreshScores();
+updateStartBtn();
+
+</script>
+</body>
+</html>
